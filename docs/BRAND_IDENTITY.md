@@ -22,7 +22,7 @@
 
 ## 图标设计状态
 
-- **主视觉规范（Paper & Clay / Slanted-I）**：暖米白纸感圆角底座（`#FAF9F5 → #F0EBE2`）；墨黑（`#1B1815`）端正大字 A 配独立赭橙（`#D97757`）I，**I 的斜率与 A 左腿完全平行（`/` 方向）**：读作正常、右倾的「AI」，同时三根主笔（A 左腿 `/`、A 右腿 `\`、斜体 I `/`）构成斜体 N 的骨架，整体重心向右。
+- **主视觉规范（Big-A Geometric / Slanted-I，整体右倾 4.6°）**：暖米白纸感圆角底座（`#FAF9F5 → #F0EBE2`）；墨黑（`#1B1815`）超大半粗体几何大 A 配独立赭橙（`#D97757`）I，整组按 `k=0.08` 向右斜切（约 4.6°）：A 与 I 同时右倾、I 与 A 左腿仍完全平行（斜率 `-0.4414`）。正面读右倾的「AI」，三根主笔（A 左腿 `/`、A 右腿 `\`、斜 I `/`）同时构成斜体 N 的骨架，整体重心向右。
 - **多端同源资产**：
   - `docs/assets/qwitch-icon.svg` / `qwitch-icon.png`：macOS HIG 安全区版（`864×864 @ 1024×1024`），用于 Dock、README 与全平台打包源（文件名沿用历史路径，内容已更新为 AI Nexus）；
   - `public/icons/nexus.svg` 与 `src/components/ToolBrandIcon.tsx`（`NexusLogo`）：满幅矢量版，用于浏览器 Favicon、侧栏与托盘顶部；

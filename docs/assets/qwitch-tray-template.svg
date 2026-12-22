@@ -1,9 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
-  <!-- 托盘模板图标（16-24）：端正 A + 平行 A 左腿的斜体 I，单色自适应 -->
-  <g fill="none" stroke="currentColor" stroke-linecap="round">
-    <line x1="8.85" y1="3.78" x2="4.18" y2="20.22" stroke-width="3.55"/>
-    <line x1="8.85" y1="3.78" x2="13.52" y2="20.22" stroke-width="3.55"/>
-    <line x1="5.68" y1="14.93" x2="12.01" y2="14.93" stroke-width="2.30"/>
-    <line x1="23.38" y1="3.78" x2="18.71" y2="20.22" stroke-width="3.55"/>
-  </g>
+  <!-- 托盘模板图标（16-24）：大字 A + 与 A 左腿平行的独立斜 I，单色自适应 -->
+  <path d="M 7.13 6.19 L 10.18 6.19 L 13.45 17.81 L 10.82 17.81 L 10.20 15.62 L 5.61 15.62 L 4.64 17.81 L 2.00 17.81 Z M 8.41 9.27 L 9.65 13.66 L 6.47 13.66 Z" fill="currentColor" fill-rule="evenodd"/>
+  <polygon points="19.44,6.19 22.00,6.19 16.87,17.81 14.31,17.81" fill="currentColor"/>
 </svg>

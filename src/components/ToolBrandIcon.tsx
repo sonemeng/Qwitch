@@ -111,12 +111,8 @@ export function NexusLogo({
         </defs>
         <rect width="1024" height="1024" rx="228" fill={`url(#${bgId})`} />
         <rect x="8" y="8" width="1008" height="1008" rx="222" fill="none" stroke="#1B1815" strokeOpacity="0.10" strokeWidth="8" />
-        <g fill="none" strokeLinecap="round">
-          <line x1="375" y1="262" x2="241" y2="734" stroke="#1B1815" strokeWidth="102" />
-          <line x1="375" y1="262" x2="509" y2="734" stroke="#1B1815" strokeWidth="102" />
-          <line x1="284.15" y1="582" x2="465.85" y2="582" stroke="#1B1815" strokeWidth="66" />
-          <line x1="792" y1="262" x2="658" y2="734" stroke="#D97757" strokeWidth="102" />
-        </g>
+        <path d="M 318.11 280.00 L 439.71 280.00 L 569.89 742.65 L 464.84 742.65 L 440.25 655.25 L 257.53 655.25 L 218.94 742.65 L 113.89 742.65 Z M 369.11 402.46 L 418.32 577.35 L 291.92 577.35 Z" fillRule="evenodd" fill="#1B1815" />
+        <polygon points="808.11,280.00 910.11,280.00 705.89,742.65 603.89,742.65" fill="#D97757" />
       </svg>
     </div>
   );
