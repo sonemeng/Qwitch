@@ -22,9 +22,10 @@
 
 ## 图标设计状态
 
-- **主视觉规范（Paper & Clay / Big-A Slash，右倾 4.6°）**：暖米白纸感圆角底座（`#FAF9F5 → #F0EBE2`）；墨黑（`#1B1815`）大 A 的左腿 + 缩短到约 70% 的横画；A 的右腿改为赭橙（`#D97757`），与同色斜体 I（与 A 左腿平行）同属暖色，右腿不再与左腿糊成一整块黑 A。整组右倾 4.6°（`k=0.08`）。正视读右倾的「AI」，笔画 `/`（左腿黑）、`\`（右腿橙）、`/`（I 橙）构成斜体 N 的骨架，横画收短不再封口成完整 A，N 的走势更明显。
+- **主视觉规范（Paper & Clay / Big-A Slash，右倾 4.6°）**：暖米白纸感圆角底座（`#FAF9F5 → #F0EBE2`）；墨黑（`#1B1815`）大 A 的左腿 + 缩短到约 70% 的横画；A 的右腿为赭橙（`#D97757`），与同色斜体 I（与 A 左腿平行）同属暖色。整组右倾 4.6°（`k=0.08`）。正视读右倾的「AI」，三根主笔 `/`（左腿黑）、`\`（右腿橙）、`/`（I 橙）构成斜体 N 的骨架，横画收短不再封口成完整 A。
+- **全称 Lockup（自适应）**：`>=256px` 的大图标（`icon.png` 512、`128x128@2x.png` 256、`Square284/310`、`icon.ico` 的 256 帧、`icon.icns` 的 256+ 帧、`docs/assets/qwitch-icon.png/svg`）把主标缩至 70% 上移，底部加字距拉开的 Bahnschrift `AI NEXUS` 全称；`<=150px` 的小尺寸（32/64/128、`Square30–150`、`StoreLogo`、`icon.ico`/`icon.icns` 小帧）、Favicon（`public/icons/nexus.svg`）、托盘模板（`tray-template.png`）与应用内 `NexusLogo` 保留纯主标，避免文字糊成灰线。
 - **多端同源资产**：
-  - `docs/assets/qwitch-icon.svg` / `qwitch-icon.png`：macOS HIG 安全区版（`864×864 @ 1024×1024`），用于 Dock、README 与全平台打包源（文件名沿用历史路径，内容已更新为 AI Nexus）；
-  - `public/icons/nexus.svg` 与 `src/components/ToolBrandIcon.tsx`（`NexusLogo`）：满幅矢量版，用于浏览器 Favicon、侧栏与托盘顶部；
+  - `docs/assets/qwitch-icon.svg`（安全区 + 全称 lockup）/ `qwitch-icon-fullbleed.svg`（满幅纯主标）/ `qwitch-icon.png`（1024 lockup）；
+  - `public/icons/nexus.svg`：浏览器 Favicon 纯主标；
   - `docs/assets/qwitch-tray-template.svg` / `src-tauri/icons/tray-template.png`：同源 `16×16–24×24` 单色菜单栏/托盘模板图标；
   - `src-tauri/icons/` 下的 PNG / ICO / ICNS / Windows Square & Store 图标均由同一 1024 主源生成。

@@ -7,8 +7,9 @@
   </defs>
   <rect x="80" y="80" width="864" height="864" rx="196" ry="196" fill="url(#anBg)"/>
   <rect x="84" y="84" width="856" height="856" rx="192" ry="192" fill="none" stroke="#1B1815" stroke-opacity="0.10" stroke-width="6"/>
-  <polygon points="318.11,280.00 423.16,280.00 218.94,742.65 113.89,742.65" fill="#1B1815"/>
-  <polygon points="334.65,280.00 439.71,280.00 569.89,742.65 464.84,742.65" fill="#D97757"/>
-  <polygon points="284.91,593.25 381.43,593.25 385.41,655.25 257.53,655.25" fill="#1B1815"/>
-  <polygon points="808.11,280.00 910.11,280.00 705.89,742.65 603.89,742.65" fill="#D97757"/>
+  <polygon points="376.28,269.40 449.81,269.40 306.86,593.25 233.32,593.25" fill="#1B1815"/>
+  <polygon points="387.86,269.40 461.40,269.40 552.52,593.25 478.99,593.25" fill="#D97757"/>
+  <polygon points="353.04,488.67 420.60,488.67 423.39,532.07 333.87,532.07" fill="#1B1815"/>
+  <polygon points="719.28,269.40 790.68,269.40 647.72,593.25 576.32,593.25" fill="#D97757"/>
+  <text x="507" y="755" text-anchor="middle" font-family="Bahnschrift, 'Segoe UI', 'Arial Narrow', Arial, sans-serif" font-size="58" font-weight="600" letter-spacing="10" fill="#1B1815">AI NEXUS</text>
 </svg>
