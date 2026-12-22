@@ -475,6 +475,97 @@ pub(crate) async fn perform_switch_core(
                 "Trae 切号前回吸本机会话失败（快照读取）：{e}；若该账号 refreshToken 已被客户端轮换，下次切回可能需要重新登录"
             )),
         }
+    } else if matches!(summary.tool_id.as_str(), "workbuddy" | "workbuddy_ai") {
+        // WorkBuddy 桌面端（daemon/预热带）会自行轮换 token，并把明文迁移成
+        // `$wbEncrypted` 信封。切走覆盖磁盘前必须先把本机此刻的权威会话收回对应账号的
+        // DB：否则被切走账号库里只剩旧明文 RT，下次 Qwitch 刷新/签到/切回提交旧 RT 会
+        // 触发服务端 reuse detection，吊销整个 token family（客户端随即 401 掉登录）。
+        let reclaim_failure = |msg: String| {
+            let _ = db.append_action_log_keyed(
+                Some(&summary.id),
+                &summary.tool_id,
+                "switch",
+                "failed",
+                Some(&UnifiedErrorCode::InternalError),
+                &msg,
+                Some("log.msg.operationFailed"),
+                Some(&crate::storage::log_params(&[("label", &summary.label)])),
+            );
+        };
+        match adapter.import_from_local(host.as_ref()).await {
+            Ok(outgoing_env) => {
+                if outgoing_env.uid.trim().is_empty()
+                    || crate::domain::CredentialEnvelope::is_fallback_uid(&outgoing_env.uid)
+                {
+                    // live 会话无法归属到具体 uid：不回吸也不阻断切号
+                } else {
+                    match db.find_account_id_by_uid(master_key, &summary.tool_id, &outgoing_env.uid)
+                    {
+                        Ok(Some((outgoing_id, _))) => {
+                            let _backup_read_guard = match gateway.backup_rwlock() {
+                                Some(rw) => Some(rw.read().await),
+                                None => None,
+                            };
+                            let reclaim_lock = gateway.refresh_lock_for(&outgoing_id);
+                            let _reclaim_guard = reclaim_lock.lock().await;
+                            if super::is_migration_frozen(db) {
+                                reclaim_failure("ERR_MIGRATION_FROZEN".into());
+                                drop(_reclaim_guard);
+                                drop(_backup_read_guard);
+                                let _ = host.launch_client(&exe, &[]);
+                                return Err("ERR_MIGRATION_FROZEN".into());
+                            }
+                            match db.get_account_credential(master_key, &outgoing_id) {
+                                Ok((_, existing_cred)) => {
+                                    // 直接用磁盘回吸到的完整会话，不 merge_from：后者在旧凭据
+                                    // 是 Token 时会把旧明文 AT/RT 补回快照，留下过期副本。
+                                    let mut updated_cred = outgoing_env.clone();
+                                    if updated_cred.display_name.is_none() {
+                                        updated_cred.display_name = existing_cred.display_name.clone();
+                                    }
+                                    if updated_cred.display_email.is_none() {
+                                        updated_cred.display_email = existing_cred.display_email.clone();
+                                    }
+                                    let is_target = outgoing_id == summary.id;
+                                    if let Err(e) = db.bind_account_credential(
+                                        master_key,
+                                        &outgoing_id,
+                                        None,
+                                        &updated_cred,
+                                    ) {
+                                        if is_target {
+                                            reclaim_failure(format!(
+                                                "WorkBuddy 切号回吸：目标账号最新本机会话写回账号库失败：{e}；库内凭据保持原值"
+                                            ));
+                                        } else {
+                                            reclaim_failure(format!(
+                                                "WorkBuddy 切号回吸：最新本机会话写回账号库失败：{e}；下次切回该账号可能需要重新登录"
+                                            ));
+                                        }
+                                    }
+                                    if is_target {
+                                        cred = updated_cred;
+                                        cred_reclaimed_from_disk = true;
+                                    }
+                                }
+                                Err(e) => reclaim_failure(format!(
+                                    "WorkBuddy 切号回吸：读取在登账号凭据失败：{e}；下次切回该账号可能需要重新登录"
+                                )),
+                            }
+                        }
+                        Ok(None) => {
+                            // 本机在登账号不在 Qwitch 库中，无需回吸
+                        }
+                        Err(e) => reclaim_failure(format!(
+                            "WorkBuddy 切号回吸：查找在登账号失败：{e}；下次切回该账号可能需要重新登录"
+                        )),
+                    }
+                }
+            }
+            Err(e) => reclaim_failure(format!(
+                "WorkBuddy 切号前回吸本机会话失败（快照读取）：{e}；若该账号 refreshToken 已被客户端轮换，下次切回可能需要重新登录"
+            )),
+        }
     }
 
     // Trae CN 启动若发现 token 剩余寿命 <= 24h 会立刻触发 NEED_REFRESH；
@@ -671,6 +762,22 @@ pub(crate) async fn perform_switch_core(
         return Err(msg);
     }
 
+    // WorkBuddy 启动后会把写入的明文 token 迁移成 `$wbEncrypted` 信封并用桌面端自己的
+    // 节奏续期。等迁移完成立刻把信封态会话收回账号库，丢掉库里的明文 RT 副本。
+    if matches!(summary.tool_id.as_str(), "workbuddy" | "workbuddy_ai") {
+        sync_workbuddy_desktop_envelope_after_launch(
+            app,
+            db,
+            master_key,
+            host,
+            gateway,
+            adapter,
+            &summary,
+            &cred.uid,
+        )
+        .await;
+    }
+
     // 活跃态落库失败不应把整次切号判为失败：此时会话已写入、客户端已拉起，切换事实上已生效。
     // 若这里 return Err，单账号场景会误导用户以为失败；更严重的是批量冷切的「切回原账号」
     // 判定读的是库内 is_active_on_client，一旦失真会错误跳过切回、把用户留在临停账号上。
@@ -848,6 +955,107 @@ impl crate::scheduler::ClientSwitcher for AppStateClientSwitcher {
             }
         }
         self.db.get_active_account_id(tool_id).ok().flatten()
+    }
+}
+
+/// WorkBuddy 认证文件名（用于启动后等待明文→信封迁移的低成本轮询）。
+fn workbuddy_auth_filename(tool_id: &str) -> Option<&'static str> {
+    match tool_id {
+        "workbuddy" => Some("workbuddy-desktop.info"),
+        "workbuddy_ai" => Some("workbuddy-desktop-ai.info"),
+        _ => None,
+    }
+}
+
+/// 切号启动后等待 WorkBuddy 完成明文→`$wbEncrypted` 信封迁移，并立即把信封态会话
+/// 收回账号库（替换库内旧明文 RT）。
+///
+/// 不阻断切换：最多等 8 秒；迁移未出现/读取失败直接返回（后续周期性回吸仍会补上）。
+async fn sync_workbuddy_desktop_envelope_after_launch(
+    app: &AppHandle,
+    db: &QwitchDatabase,
+    master_key: &[u8; 32],
+    host: &Arc<dyn PlatformHost>,
+    gateway: &Arc<crate::gateway::GatewayRuntime>,
+    adapter: &Arc<dyn ToolAdapter>,
+    summary: &AccountSummary,
+    expected_uid: &str,
+) {
+    let Some(auth_filename) = workbuddy_auth_filename(&summary.tool_id) else {
+        return;
+    };
+    let Ok(dir) = host.client_config_dir(&summary.tool_id) else {
+        return;
+    };
+    let path = dir.join(auth_filename);
+    let deadline = tokio::time::Instant::now() + tokio::time::Duration::from_secs(8);
+    let mut migrated = false;
+    loop {
+        if let Ok(bytes) = std::fs::read(&path) {
+            if let Ok(sess) = serde_json::from_slice::<serde_json::Value>(&bytes) {
+                let uid = sess
+                    .pointer("/account/uid")
+                    .and_then(crate::adapter::common::json_uid_to_string);
+                let token_encrypted = sess
+                    .pointer("/auth/accessToken")
+                    .and_then(|v| v.as_object())
+                    .is_some_and(|m| m.contains_key("$wbEncrypted"));
+                if uid.as_deref().map(str::trim) == Some(expected_uid.trim()) && token_encrypted {
+                    migrated = true;
+                    break;
+                }
+            }
+        }
+        if tokio::time::Instant::now() >= deadline {
+            break;
+        }
+        tokio::time::sleep(tokio::time::Duration::from_millis(250)).await;
+    }
+    if !migrated {
+        return;
+    }
+    let _backup_read_guard = match gateway.backup_rwlock() {
+        Some(rw) => Some(rw.read().await),
+        None => None,
+    };
+    let lock = gateway.refresh_lock_for(&summary.id);
+    let _guard = lock.lock().await;
+    if super::is_migration_frozen(db) {
+        return;
+    }
+    let Ok(incoming) = adapter.import_from_local(host.as_ref()).await else {
+        return;
+    };
+    if incoming.uid.trim() != expected_uid.trim() {
+        return;
+    }
+    let Ok((_, existing)) = db.get_account_credential(master_key, &summary.id) else {
+        return;
+    };
+    // 直接落盘磁盘回吸结果（不 merge_from，避免旧明文 AT/RT 被补回快照）
+    let mut updated = incoming;
+    if updated.display_name.is_none() {
+        updated.display_name = existing.display_name;
+    }
+    if updated.display_email.is_none() {
+        updated.display_email = existing.display_email;
+    }
+    if db
+        .bind_account_credential(master_key, &summary.id, None, &updated)
+        .is_ok()
+    {
+        let _ = db.append_action_log_keyed(
+            Some(&summary.id),
+            &summary.tool_id,
+            "switch",
+            "success",
+            None,
+            "已同步 WorkBuddy 桌面端加密信封登录态到账号库（覆盖旧明文 refresh token 副本）",
+            None,
+            None,
+        );
+        let _ = app.emit("qwitch://account-updated", &summary.id);
+        let _ = app.emit("qwitch://logs-updated", ());
     }
 }
 

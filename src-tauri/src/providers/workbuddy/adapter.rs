@@ -33,6 +33,77 @@ const LOGOUT_MARKER_FILENAME: &str = "workbuddy-desktop.info.logged-out";
 /// accessToken 距离过期不足 10 分钟时提前续期
 const REFRESH_SKEW_MS: i64 = 10 * 60 * 1000;
 
+/// 切换写入时 `lastRefreshTime` 的冷却守卫长度。
+///
+/// WorkBuddy 5.6+ 桌面端会拉起多个进程（daemon、预热带 CLI、悬浮窗等），各自的
+/// `AuthenticationManager` 在会话恢复/激活后会调用 `scheduleRefreshSession(true)`：
+/// 只有 `now - lastRefreshTime < 30s` 才跳过立即刷新，否则立刻向
+/// `/v2/plugin/auth/token/refresh` 提交一次性 refresh token。预热带子进程只把新令牌
+/// 保存在内存里，不回写认证文件；主进程/daemon 仍持旧 AT → 401 → 用已被消费的旧 RT
+/// 再刷新 → 服务端 reuse detection 吊销整个 token family（业务码 12153）→ 直接掉登录。
+///
+/// 因此写认证文件时把 `lastRefreshTime` 放到冷却窗口内（上限 24h，且给 AT 到期留
+/// 15 分钟余量）：切换后子进程初始化时 30 秒门保持关闭；第一次正常轮换由客户端自己的
+/// 定时器（约 `lastRefreshTime + 24h`，远早于 AT 过期）完成，之后时间戳回到真实值。
+const SWITCH_REFRESH_GUARD_MS: i64 = 24 * 3600 * 1000;
+const SWITCH_REFRESH_GUARD_MIN_MARGIN_MS: i64 = 15 * 60 * 1000;
+
+/// 秒/毫秒时间戳统一为毫秒。
+fn normalize_epoch_ms(value: i64) -> i64 {
+    if value < 10_000_000_000 {
+        value.saturating_mul(1000)
+    } else {
+        value
+    }
+}
+
+fn guarded_last_refresh_time(now_ms: i64, expires_at_ms: Option<i64>) -> i64 {
+    let Some(exp) = expires_at_ms else {
+        return now_ms;
+    };
+    let remaining = exp.saturating_sub(now_ms);
+    if remaining <= SWITCH_REFRESH_GUARD_MIN_MARGIN_MS {
+        return now_ms;
+    }
+    let guard = remaining
+        .saturating_sub(SWITCH_REFRESH_GUARD_MIN_MARGIN_MS)
+        .min(SWITCH_REFRESH_GUARD_MS);
+    now_ms.saturating_add(guard.max(0))
+}
+
+/// 从 WorkBuddy 认证文件的 `auth.expiresAt` 读取 AT 过期时间（数字或数字字符串）。
+fn session_expires_at_ms(sess: &Value) -> Option<i64> {
+    let v = sess.pointer("/auth/expiresAt")?;
+    let raw = v
+        .as_i64()
+        .or_else(|| v.as_str().and_then(|s| s.trim().parse::<i64>().ok()))?;
+    Some(normalize_epoch_ms(raw))
+}
+
+/// 给即将写盘的 WorkBuddy 会话 JSON 写入带冷却守卫的 `lastRefreshTime`。
+///
+/// 解析失败时原样返回，不破坏既有快照行为（由后续写盘/客户端自行处理）。
+fn apply_refresh_guard_to_session(raw: Vec<u8>, expires_hint_ms: Option<i64>) -> Vec<u8> {
+    let Ok(mut sess) = serde_json::from_slice::<Value>(&raw) else {
+        return raw;
+    };
+    let exp = session_expires_at_ms(&sess).or_else(|| expires_hint_ms.map(normalize_epoch_ms));
+    let Some(auth) = sess.get_mut("auth").and_then(Value::as_object_mut) else {
+        return raw;
+    };
+    let now = Utc::now().timestamp_millis();
+    auth.insert(
+        "lastRefreshTime".to_string(),
+        Value::from(guarded_last_refresh_time(now, exp)),
+    );
+    if !auth.contains_key("expiresAt") {
+        if let Some(exp) = exp {
+            auth.insert("expiresAt".to_string(), Value::from(exp));
+        }
+    }
+    serde_json::to_vec_pretty(&sess).unwrap_or(raw)
+}
+
 const AUTH_HELPER_JS: &str = r#"'use strict';
 const crypto = require('crypto');
 const inputLimit = 65536;
@@ -151,6 +222,10 @@ pub struct WorkBuddyAdapter {
     host: Option<Arc<dyn PlatformHost>>,
     #[cfg(test)]
     api_base_override: Option<String>,
+    /// 单测注入的「本机 live 登录态 uid」；`None` 表示不读取真实磁盘；
+    /// `Some(Some(uid))` 模拟桌面端正在登该账号，用于验证「活跃账号不刷新」守卫。
+    #[cfg(test)]
+    active_uid_override: Option<Option<String>>,
 }
 
 struct WorkBuddyRefreshContext {
@@ -188,6 +263,28 @@ impl WorkBuddyAdapter {
             .unwrap_or_else(|| Arc::new(crate::platform::NativePlatformHost))
     }
 
+    /// 本机 WorkBuddy 当前 live 认证文件对应的账号 uid（无登录态/已登出返回 None）。
+    fn live_local_uid(&self) -> Option<String> {
+        #[cfg(test)]
+        {
+            return self.active_uid_override.clone().flatten();
+        }
+        #[cfg(not(test))]
+        {
+            let host = self.host_or_native();
+            <Self as ToolAdapter>::detect_local_active_uid(self, host.as_ref())
+        }
+    }
+
+    /// 该凭据对应的账号是否正由桌面端 live 登录态持有。
+    ///
+    /// 桌面端持有期间，refresh token 只能由桌面端自己轮换：Qwitch 若同时用库里的
+    /// 副本去刷，会把桌面端手里的令牌作废并触发整族吊销（切号后/日常保活都会踢下线）。
+    fn is_desktop_owned(&self, uid: &str) -> bool {
+        let uid = uid.trim();
+        !uid.is_empty() && self.live_local_uid().as_deref().map(str::trim) == Some(uid)
+    }
+
     pub fn with_edition(edition: WorkBuddyEdition) -> Self {
         let http = shared_http_client().clone();
 
@@ -195,6 +292,8 @@ impl WorkBuddyAdapter {
             host: None,
             #[cfg(test)]
             api_base_override: None,
+            #[cfg(test)]
+            active_uid_override: None,
             edition,
             manifest: AdapterManifest {
                 id: edition.tool_id.to_string(),
@@ -1218,6 +1317,12 @@ impl WorkBuddyAdapter {
         cred: &CredentialEnvelope,
         force: bool,
     ) -> Result<Option<CredentialEnvelope>, AdapterError> {
+        // 桌面端正在使用该账号：不消费 refresh token，直接跳过（由桌面端自己续期）。
+        // 否则与桌面端预热带子进程的刷新叠加，旧 RT 再次提交会触发 reuse detection
+        // 吊销整族令牌，客户端随即 401 掉登录。
+        if self.is_desktop_owned(&cred.uid) {
+            return Ok(None);
+        }
         let Some(WorkBuddyRefreshContext {
             endpoint,
             refresh_token: rt,
@@ -1367,6 +1472,11 @@ impl WorkBuddyAdapter {
                                     "refreshToken".into(),
                                     Value::String(new_refresh.clone()),
                                 );
+                                // 同步写回过期时间：否则快照内 expiresAt 停留在旧值，
+                                // 下次 apply_session 会被桌面端判为已过期而立即刷新。
+                                if let Some(exp) = new_expires_at {
+                                    auth_obj.insert("expiresAt".into(), Value::from(exp));
+                                }
                                 if let Ok(bytes) = serde_json::to_vec(&sess) {
                                     files.insert(
                                         self.edition.auth_filename.to_string(),
@@ -2124,16 +2234,19 @@ impl ToolAdapter for WorkBuddyAdapter {
                             code: UnifiedErrorCode::InvalidCredential,
                             message: format!("快照中缺少 {}", self.edition.auth_filename),
                         })?;
-                BASE64.decode(b64).map_err(|e| AdapterError::Unified {
+                let raw = BASE64.decode(b64).map_err(|e| AdapterError::Unified {
                     code: UnifiedErrorCode::InvalidCredential,
                     message: format!("快照解码失败: {e}"),
-                })?
+                })?;
+                // 快照里的 lastRefreshTime 是抓取时的旧时间：原样写回会被 WorkBuddy
+                // 预热带子进程判为「降级已久」而立即刷新（仅内存态），导致整族吊销。
+                apply_refresh_guard_to_session(raw, None)
             }
             CredentialPayload::Token {
                 access_token,
                 refresh_token,
+                expires_at,
                 extra,
-                ..
             } => {
                 let raw_endpoint = extra
                     .get("endpoint")
@@ -2162,12 +2275,19 @@ impl ToolAdapter for WorkBuddyAdapter {
                 }
                 let account_val = Value::Object(account_map);
 
+                let exp_ms = expires_at
+                    .map(normalize_epoch_ms)
+                    .or_else(|| {
+                        decode_jwt_claims(access_token).and_then(|c| Self::jwt_exp_ms(&c))
+                    });
+                let now_ms = Utc::now().timestamp_millis();
                 let mut auth_map = serde_json::Map::new();
                 auth_map.insert(
                     "accessToken".to_string(),
                     Value::String(access_token.clone()),
                 );
                 auth_map.insert("endpoint".to_string(), Value::String(endpoint));
+                auth_map.insert("tokenType".to_string(), Value::String("Bearer".to_string()));
                 if let Some(eid) = enterprise_id {
                     auth_map.insert("enterpriseId".to_string(), Value::String(eid.to_string()));
                 }
@@ -2181,6 +2301,22 @@ impl ToolAdapter for WorkBuddyAdapter {
                 if let Some(rt) = refresh_token.as_ref().filter(|s| !s.trim().is_empty()) {
                     auth_map.insert("refreshToken".to_string(), Value::String(rt.clone()));
                 }
+                if let Some(exp) = exp_ms {
+                    auth_map.insert("expiresAt".to_string(), Value::from(exp));
+                    auth_map.insert(
+                        "expiresIn".to_string(),
+                        Value::from(((exp - now_ms) / 1000).max(0)),
+                    );
+                }
+                // 关键：给桌面端一个「刚刷新过」的时间戳，让其预热带子进程激活时
+                // 的 30 秒立即刷新门槛保持关闭（详情见 SWITCH_REFRESH_GUARD_MS）。
+                auth_map.insert(
+                    "lastRefreshTime".to_string(),
+                    Value::from(guarded_last_refresh_time(now_ms, exp_ms)),
+                );
+                auth_map
+                    .entry("scope".to_string())
+                    .or_insert_with(|| Value::String("openid profile offline_access email".into()));
 
                 let root = serde_json::json!({
                     "account": account_val.clone(),
@@ -2742,4 +2878,183 @@ mod tests {
 
         let _ = std::fs::remove_dir_all(&dir);
     }
+
+    #[test]
+    fn refresh_guard_stays_closed_across_activation_delay_and_shrinks_near_expiry() {
+        let now = 1_800_000_000_000i64;
+        let exp = now + 28 * 24 * 3600 * 1000;
+        let lrt = guarded_last_refresh_time(now, Some(exp));
+        assert!(lrt > now, "必须把 lastRefreshTime 放到未来冷却窗口内");
+        // 切换后 33 秒、10 分钟、6 小时才发第一条消息/激活子进程，30 秒门都应保持关闭
+        for delay in [33_000i64, 10 * 60_000, 6 * 3600 * 1000] {
+            assert!((now + delay) - lrt < 30_000, "delay={delay} 时仍应跳过立即刷新");
+        }
+        // 首次定时刷新（lrt + ~24h）必须早于 AT 过期
+        assert!(lrt + 24 * 3600 * 1000 < exp);
+
+        // 1h 短效令牌：窗口收缩到 remaining - 15min，首次刷新（窗口+5min）仍在过期前
+        let exp_short = now + 3600 * 1000;
+        let lrt_short = guarded_last_refresh_time(now, Some(exp_short));
+        assert!(lrt_short > now && lrt_short + 5 * 60_000 < exp_short);
+
+        // 剩余不足安全余量：不再后移，避免首次刷新落到过期之后
+        let exp_soon = now + 5 * 60_000;
+        assert_eq!(guarded_last_refresh_time(now, Some(exp_soon)), now);
+    }
+
+    #[tokio::test]
+    async fn apply_session_token_writes_guard_and_expires_fields() {
+        let adapter = WorkBuddyAdapter::new();
+        let dir =
+            std::env::temp_dir().join(format!("qwitch_wb_guard_tok_{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let host = TempDirHost { root: dir.clone() };
+
+        let exp = Utc::now().timestamp_millis() + 28 * 24 * 3600 * 1000;
+        let cred = CredentialEnvelope {
+            tool_id: "workbuddy".to_string(),
+            uid: "guard_uid".to_string(),
+            display_name: Some("Guard".to_string()),
+            display_email: None,
+            payload: CredentialPayload::Token {
+                access_token: "at-guard".to_string(),
+                refresh_token: Some("rt-guard".to_string()),
+                expires_at: Some(exp),
+                extra: HashMap::new(),
+            },
+        };
+        adapter.apply_session(&host, &cred).await.expect("apply");
+        let written: Value =
+            serde_json::from_slice(&std::fs::read(dir.join(AUTH_FILENAME)).unwrap()).unwrap();
+        let lrt = written
+            .pointer("/auth/lastRefreshTime")
+            .and_then(Value::as_i64)
+            .unwrap_or(0);
+        let now = Utc::now().timestamp_millis();
+        assert!(lrt > now, "Token 写入必须带未来冷却窗口的 lastRefreshTime");
+        assert!((now + 33_000) - lrt < 30_000, "33 秒后激活仍应跳过立即刷新");
+        assert_eq!(
+            written.pointer("/auth/expiresAt").and_then(Value::as_i64),
+            Some(exp),
+            "expiresAt 必须一并写入，避免桌面端把 token 判为无有效期"
+        );
+        assert_eq!(
+            written.pointer("/auth/accessToken").and_then(Value::as_str),
+            Some("at-guard")
+        );
+        assert_eq!(
+            written.pointer("/auth/refreshToken").and_then(Value::as_str),
+            Some("rt-guard")
+        );
+        assert_eq!(
+            written.pointer("/auth/tokenType").and_then(Value::as_str),
+            Some("Bearer")
+        );
+
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[tokio::test]
+    async fn apply_session_snapshot_rewrites_last_refresh_time_without_losing_fields() {
+        let adapter = WorkBuddyAdapter::new();
+        let dir =
+            std::env::temp_dir().join(format!("qwitch_wb_guard_snap_{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let host = TempDirHost { root: dir.clone() };
+
+        let exp = Utc::now().timestamp_millis() + 28 * 24 * 3600 * 1000;
+        let old_sess = serde_json::json!({
+            "account": { "uid": "snap_uid", "nickname": "Snap" },
+            "auth": {
+                "accessToken": { "$wbEncrypted": 1, "envelope": "env-at" },
+                "refreshToken": { "$wbEncrypted": 1, "envelope": "env-rt" },
+                "expiresAt": exp,
+                "lastRefreshTime": 1234567890,
+                "sessionState": "session-keep",
+                "domain": "www.workbuddy.cn"
+            },
+            "accounts": [{ "uid": "snap_uid" }],
+            "allAccounts": [{ "uid": "snap_uid" }]
+        });
+        let mut files = HashMap::new();
+        files.insert(
+            AUTH_FILENAME.to_string(),
+            BASE64.encode(serde_json::to_vec(&old_sess).unwrap()),
+        );
+        let cred = CredentialEnvelope {
+            tool_id: "workbuddy".to_string(),
+            uid: "snap_uid".to_string(),
+            display_name: Some("Snap".to_string()),
+            display_email: None,
+            payload: CredentialPayload::LocalSnapshot { files },
+        };
+        adapter.apply_session(&host, &cred).await.expect("apply");
+
+        let written: Value =
+            serde_json::from_slice(&std::fs::read(dir.join(AUTH_FILENAME)).unwrap()).unwrap();
+        let lrt = written
+            .pointer("/auth/lastRefreshTime")
+            .and_then(Value::as_i64)
+            .unwrap_or(0);
+        let now = Utc::now().timestamp_millis();
+        assert!(lrt > now, "快照写回也必须重写 lastRefreshTime 守卫");
+        assert_eq!(
+            written.pointer("/auth/sessionState").and_then(Value::as_str),
+            Some("session-keep"),
+            "其他会话字段必须原样保留"
+        );
+        assert_eq!(
+            written
+                .pointer("/auth/accessToken/envelope")
+                .and_then(Value::as_str),
+            Some("env-at"),
+            "信封 token 必须原样写回"
+        );
+        assert_eq!(
+            written
+                .pointer("/allAccounts/0/uid")
+                .and_then(Value::as_str),
+            Some("snap_uid")
+        );
+
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[tokio::test]
+    async fn active_desktop_account_is_not_network_refreshed() {
+        use wiremock::MockServer;
+        let server = MockServer::start().await;
+        let adapter = WorkBuddyAdapter::with_api_base(server.uri());
+        let exp = Utc::now().timestamp() + 120;
+        let near_cred = CredentialEnvelope {
+            tool_id: "workbuddy".to_string(),
+            uid: "wb-active".to_string(),
+            display_name: None,
+            display_email: None,
+            payload: CredentialPayload::Token {
+                access_token: "at-old".to_string(),
+                refresh_token: Some("rt-active".to_string()),
+                expires_at: Some(exp * 1000),
+                extra: HashMap::new(),
+            },
+        };
+        let mut adapter = adapter;
+        adapter.active_uid_override = Some(Some("wb-active".to_string()));
+        // 即使处于临期强制刷新，桌面端正在使用该账号时 Qwitch 也不得消费 refresh token
+        let forced = adapter
+            .force_refresh_credential(&near_cred)
+            .await
+            .expect("active skip ok");
+        assert!(forced.is_none(), "活跃账号不应被 Qwitch 刷新");
+        let normal = adapter.refresh_credential(&near_cred).await.expect("skip");
+        assert!(normal.is_none());
+        let hits = server.received_requests().await.unwrap_or_default().len();
+        assert_eq!(hits, 0, "活跃账号不应发出任何刷新请求");
+
+        // 对照：活跃的是别的账号时，临期凭据仍应走既有刷新路径（守卫按 uid 精确匹配）
+        adapter.active_uid_override = Some(Some("wb-other".to_string()));
+        assert!(!adapter.is_desktop_owned("wb-active"));
+        assert!(adapter.is_desktop_owned("wb-other"));
+    }
+
 }

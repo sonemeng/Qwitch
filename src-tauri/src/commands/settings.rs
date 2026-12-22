@@ -1170,6 +1170,69 @@ pub(crate) async fn sync_active_local_credential_if_fresher(
         return false;
     }
 
+    // WorkBuddy 桌面端会把明文 token 迁移成 `$wbEncrypted` 信封，并按自己的节奏刷新、
+    // 回写认证文件。只要本机 live 文件与库内快照字节不同，就立刻把磁盘会话收回账号库
+    // （覆盖旧明文 / 过期 RT），不要求临近过期才同步——否则库里旧 RT 会在下一次签到、
+    // 查额或 401 重试时被提交，触发服务端 reuse detection 吊销整个 token family。
+    if matches!(summary.tool_id.as_str(), "workbuddy" | "workbuddy_ai") {
+        let file_name = if summary.tool_id == "workbuddy" {
+            "workbuddy-desktop.info"
+        } else {
+            "workbuddy-desktop-ai.info"
+        };
+        let Ok(dir) = host.client_config_dir(&summary.tool_id) else {
+            return false;
+        };
+        let Ok(raw) = std::fs::read(dir.join(file_name)) else {
+            return false;
+        };
+        let raw_b64 = BASE64.encode(&raw);
+        let same_as_stored = matches!(
+            &stored_cred.payload,
+            CredentialPayload::LocalSnapshot { files }
+                if files.get(file_name).map(String::as_str) == Some(raw_b64.as_str())
+        );
+        if same_as_stored {
+            return false;
+        }
+        let Ok(incoming) = adapter.import_from_local(host.as_ref()).await else {
+            return false;
+        };
+        let stored_real = !stored_cred.uid.trim().is_empty()
+            && !CredentialEnvelope::is_fallback_uid(&stored_cred.uid);
+        if incoming.uid.trim().is_empty()
+            || CredentialEnvelope::is_fallback_uid(&incoming.uid)
+            || (stored_real && incoming.uid.trim() != stored_cred.uid.trim())
+        {
+            return false;
+        }
+        // 直接用磁盘回吸结果替换（不 merge_from：避免旧 Token 的明文 AT/RT 被补回快照）
+        let mut updated = incoming;
+        if updated.display_name.is_none() {
+            updated.display_name = stored_cred.display_name.clone();
+        }
+        if updated.display_email.is_none() {
+            updated.display_email = stored_cred.display_email.clone();
+        }
+        if db
+            .bind_account_credential(master_key, account_id, None, &updated)
+            .is_ok()
+        {
+            let _ = db.append_action_log_keyed(
+                Some(account_id),
+                &summary.tool_id,
+                "keepalive",
+                "success",
+                None,
+                &format!("已从本机活跃客户端同步 {} 的最新凭据", summary.label),
+                Some("log.msg.keepalive.syncedFromClient"),
+                Some(&crate::storage::log_params(&[("label", &summary.label)])),
+            );
+            return true;
+        }
+        return false;
+    }
+
     let now_ms = chrono::Utc::now().timestamp_millis();
     let stored_exp = credential_expires_at_ms(&stored_cred);
     let near_expiry = stored_exp.is_some_and(|exp| exp - now_ms <= 65 * 60 * 1000);

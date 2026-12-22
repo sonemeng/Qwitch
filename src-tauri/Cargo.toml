@@ -12,10 +12,16 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
+# 强制开启 indexmap 1.9 的 std 特性：该旧版 build.rs 在较新 rustc 下
+# autocfg 探测不到 sysroot std 时，schemars 0.8 的 `Map` 别名会因缺少
+# 默认泛型参数而编译失败（E0107）。显式 feature 会让 build.rs 直接 emit has_std。
+indexmap = { version = "1.9", default-features = false, features = ["std"] }
 
 [dependencies]
 tauri = { version = "2", features = ["tray-icon", "macos-private-api"] }
 tauri-plugin-single-instance = "2"
+# 同上：统一启用 indexmap 1.9 的 std 特性，避免 schemars/tauri-utils 构建失败。
+indexmap = { version = "1.9", default-features = false, features = ["std"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 semver = "1"
