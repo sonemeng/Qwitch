@@ -28,7 +28,7 @@ function makeInfo(overrides: Partial<AppUpdateInfo> = {}): AppUpdateInfo {
     updateAvailable: true,
     currentVersion: "0.4.0",
     latestVersion: "0.5.0",
-    releaseUrl: "https://github.com/LuckyOneTwoThree/Qwitch/releases/tag/v0.5.0",
+    releaseUrl: "https://github.com/sonemeng/Qwitch/releases/tag/v0.5.0",
     releaseNotes: "修复若干问题",
     assetName: "Qwitch_0.5.0_x64-setup.exe",
     assetUrl: "https://github.com/x/download/v0.5.0/Qwitch_0.5.0_x64-setup.exe",

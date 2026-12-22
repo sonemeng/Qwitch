@@ -6,9 +6,9 @@ use serde::{Deserialize, Serialize};
 #[cfg(target_os = "windows")]
 use sha2::{Digest, Sha256};
 
-const REPO: &str = "LuckyOneTwoThree/Qwitch";
+const REPO: &str = "sonemeng/Qwitch";
 const LATEST_RELEASE_URL: &str =
-    "https://api.github.com/repos/LuckyOneTwoThree/Qwitch/releases/latest";
+    "https://api.github.com/repos/sonemeng/Qwitch/releases/latest";
 const CHECKSUMS_ASSET_NAME: &str = "SHA256SUMS.txt";
 #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
 const MAX_DOWNLOAD_BYTES: u64 = 200 * 1024 * 1024;
@@ -321,11 +321,32 @@ async fn fetch_release_via_api(client: &reqwest::Client) -> Result<AppUpdateInfo
         .await
         .map_err(|e| format!("ERR_UPDATE_CHECK_FAILED|{e}"))?;
 
-    if !response.status().is_success() {
-        return Err(format!(
-            "ERR_UPDATE_CHECK_HTTP|{}",
-            response.status().as_u16()
-        ));
+    let status = response.status();
+    // 仓库已建但尚未发布任何 Release 时 GitHub 返回 404：视为「暂无可用更新」，
+    // 而不是报错打扰启动检查/设置页；用户自行发布首个 Release 后自动恢复检查。
+    if status.as_u16() == 404 {
+        let current = env!("CARGO_PKG_VERSION").to_string();
+        let (strategy, can_auto_install, hint) = strategy_hint();
+        return Ok(AppUpdateInfo {
+            current_version: current.clone(),
+            latest_version: current,
+            update_available: false,
+            release_url: format!("https://github.com/{REPO}/releases"),
+            release_notes: String::new(),
+            published_at: None,
+            asset_name: None,
+            asset_url: None,
+            asset_size: None,
+            checksums_url: None,
+            strategy,
+            platform_label: platform_label().to_string(),
+            platform_label_is_current: platform_label_is_current(),
+            can_auto_install,
+            hint,
+        });
+    }
+    if !status.is_success() {
+        return Err(format!("ERR_UPDATE_CHECK_HTTP|{}", status.as_u16()));
     }
 
     let release: GithubRelease = response
@@ -890,17 +911,17 @@ zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz  Qwitch_0.2.1_b
             update_available: true,
             current_version: "0.3.0".to_string(),
             latest_version: version.to_string(),
-            release_url: "https://github.com/LuckyOneTwoThree/Qwitch/releases".to_string(),
+            release_url: "https://github.com/sonemeng/Qwitch/releases".to_string(),
             release_notes: String::new(),
             published_at: None,
             asset_name: Some("Qwitch_0.4.0_x64-setup.exe".to_string()),
             asset_url: Some(
-                "https://github.com/LuckyOneTwoThree/Qwitch/releases/download/v0.4.0/Qwitch_0.4.0_x64-setup.exe"
+                "https://github.com/sonemeng/Qwitch/releases/download/v0.4.0/Qwitch_0.4.0_x64-setup.exe"
                     .to_string(),
             ),
             asset_size: Some(1024),
             checksums_url: Some(
-                "https://github.com/LuckyOneTwoThree/Qwitch/releases/download/v0.4.0/SHA256SUMS.txt"
+                "https://github.com/sonemeng/Qwitch/releases/download/v0.4.0/SHA256SUMS.txt"
                     .to_string(),
             ),
             strategy: "auto_install".to_string(),
@@ -945,7 +966,7 @@ zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz  Qwitch_0.2.1_b
             &latest,
             "0.3.0",
             name,
-            "https://github.com/LuckyOneTwoThree/Qwitch/releases/download/v0.1.0/Qwitch_0.4.0_x64-setup.exe",
+            "https://github.com/sonemeng/Qwitch/releases/download/v0.1.0/Qwitch_0.4.0_x64-setup.exe",
             ck
         )
         .is_err());
@@ -955,7 +976,7 @@ zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz  Qwitch_0.2.1_b
             "0.3.0",
             name,
             url,
-            Some("https://github.com/LuckyOneTwoThree/Qwitch/releases/download/v0.1.0/SHA256SUMS.txt")
+            Some("https://github.com/sonemeng/Qwitch/releases/download/v0.1.0/SHA256SUMS.txt")
         )
         .is_err());
         // 请求未提供校验和
@@ -965,7 +986,7 @@ zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz  Qwitch_0.2.1_b
     #[test]
     fn update_url_allowlist_rejects_non_github_and_http() {
         assert!(validate_github_url(
-            "https://github.com/LuckyOneTwoThree/Qwitch/releases/download/v0.2.1/a.dmg"
+            "https://github.com/sonemeng/Qwitch/releases/download/v0.2.1/a.dmg"
         )
         .is_ok());
         assert!(validate_github_url(
@@ -976,14 +997,14 @@ zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz  Qwitch_0.2.1_b
             validate_github_url("https://raw.githubusercontent.com/evil/repo/main/a.exe").is_err()
         );
         assert!(validate_official_repo_url(
-            "https://github.com/LuckyOneTwoThree/Qwitch/releases/download/v0.2.4/a.dmg"
+            "https://github.com/sonemeng/Qwitch/releases/download/v0.2.4/a.dmg"
         )
         .is_ok());
         assert!(validate_official_repo_url("https://objects.githubusercontent.com/x").is_err());
         assert!(
             validate_github_url("https://github.com/evil/repo/releases/download/v1/a.exe").is_err()
         );
-        assert!(validate_github_url("http://github.com/LuckyOneTwoThree/Qwitch/x").is_err());
+        assert!(validate_github_url("http://github.com/sonemeng/Qwitch/x").is_err());
         assert!(validate_github_url("https://example.com/x").is_err());
         assert!(validate_github_url("https://evilgithub.com/x").is_err());
         assert!(sanitize_asset_name("../evil.exe").is_err());
@@ -1024,11 +1045,11 @@ zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz  Qwitch_0.2.1_b
     #[test]
     fn official_repo_url_and_missing_checksums_metadata() {
         assert!(validate_official_repo_url(
-            "https://github.com/LuckyOneTwoThree/Qwitch/releases/latest"
+            "https://github.com/sonemeng/Qwitch/releases/latest"
         )
         .is_ok());
         assert!(validate_official_repo_url(
-            "http://github.com/LuckyOneTwoThree/Qwitch/releases/latest"
+            "http://github.com/sonemeng/Qwitch/releases/latest"
         )
         .is_err());
         assert!(validate_official_repo_url("https://example.com/Qwitch/releases").is_err());

@@ -11,6 +11,8 @@
 
 <sub>Qwitch is a local-first desktop app for managing multiple AI tool accounts and serving their subscription models and API keys through a local multi-protocol gateway.</sub>
 
+> **个人 fork 说明**：本仓库是 [`sonemeng/Qwitch`](https://github.com/sonemeng/Qwitch)（基于上游 [LuckyOneTwoThree/Qwitch](https://github.com/LuckyOneTwoThree/Qwitch)），额外包含 WorkBuddy 切号后 401 掉登录修复（见 [`docs/WORKBUDDY_SWITCH_401_FIX.md`](docs/WORKBUDDY_SWITCH_401_FIX.md)）。自更新检查已改为指向本 fork 的 Releases，不会拉取上游版本覆盖本地改动。
+
 [![Release](https://img.shields.io/github/v/release/LuckyOneTwoThree/Qwitch?label=release&color=111111)](https://github.com/LuckyOneTwoThree/Qwitch/releases/latest)
 [![CI](https://github.com/LuckyOneTwoThree/Qwitch/actions/workflows/ci.yml/badge.svg)](https://github.com/LuckyOneTwoThree/Qwitch/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)

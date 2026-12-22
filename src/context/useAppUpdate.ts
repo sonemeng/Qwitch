@@ -19,10 +19,10 @@ const DEMO_UPDATE_INFO: AppUpdateInfo = {
   strategy: "macos_dmg",
   canAutoInstall: false,
   assetName: "Qwitch_0.13.0_aarch64.dmg",
-  assetUrl: "https://github.com/LuckyOneTwoThree/Qwitch/releases/tag/v0.13.0",
+  assetUrl: "https://github.com/sonemeng/Qwitch/releases/tag/v0.13.0",
   assetSize: 18_400_000,
   publishedAt: "2026-12-17T08:00:00Z",
-  releaseUrl: "https://github.com/LuckyOneTwoThree/Qwitch/releases/tag/v0.13.0",
+  releaseUrl: "https://github.com/sonemeng/Qwitch/releases/tag/v0.13.0",
   releaseNotes:
     "- Unified modal & tray popover surfaces\n- Zero-jank micro-animations for Windows WebView2",
   hint: "",

@@ -1822,7 +1822,7 @@ export function SettingsView({
                       <div className="min-w-0 flex-1">
                         <div className="card-title">{t("settings.about.repoLabel")}</div>
                         <p className="mt-0.5 hint-text truncate font-mono">
-                          LuckyOneTwoThree/Qwitch
+                          sonemeng/Qwitch
                         </p>
                       </div>
                     </div>

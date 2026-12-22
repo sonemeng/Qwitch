@@ -46,3 +46,11 @@ WorkBuddy 5.6+ 桌面端包含多个持有 `AuthenticationManager` 的进程（d
   `apply_session_snapshot_rewrites_last_refresh_time_without_losing_fields`、
   `active_desktop_account_is_not_network_refreshed`。
 - 构建：`npm run build` + `cd src-tauri && cargo build --release`，产物 `src-tauri/target/release/qwitch.exe`。
+
+## 自更新源（避免被上游覆盖）
+
+- `src-tauri/src/update.rs` 的 `REPO` / `LATEST_RELEASE_URL` 已从上游 `LuckyOneTwoThree/Qwitch`
+  改为 `sonemeng/Qwitch`；设置页「开源仓库」显示的仓库路径同步改为 `sonemeng/Qwitch`。
+- 仓库尚无 Release 时 GitHub 返回 404，更新检查按「暂无更新」处理，不再报错。
+- 后续在本仓库打 tag 发布 Release（资产命名 `Qwitch_<version>_x64-setup.exe`、`SHA256SUMS.txt`，
+  release workflow 已按 `github.repository` 生成）后，客户端就会从本 fork 检查并安装更新。
