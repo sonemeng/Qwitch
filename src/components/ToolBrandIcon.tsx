@@ -111,8 +111,12 @@ export function NexusLogo({
         </defs>
         <rect width="1024" height="1024" rx="228" fill={`url(#${bgId})`} />
         <rect x="8" y="8" width="1008" height="1008" rx="222" fill="none" stroke="#1B1815" strokeOpacity="0.10" strokeWidth="8" />
-        <path d="M 362.00 255.00 L 490.00 255.00 L 666.00 742.00 L 555.42 742.00 L 522.17 650.00 L 329.83 650.00 L 296.58 742.00 L 186.00 742.00 Z M 426.00 383.90 L 492.53 568.00 L 359.47 568.00 Z" fillRule="evenodd" fill="#1B1815" />
-        <polygon points="560.00,255.00 668.00,255.00 844.00,742.00 736.00,742.00" fill="#D97757" />
+        <g fill="none" strokeLinecap="round">
+          <line x1="375" y1="262" x2="241" y2="734" stroke="#1B1815" strokeWidth="102" />
+          <line x1="375" y1="262" x2="509" y2="734" stroke="#1B1815" strokeWidth="102" />
+          <line x1="284.15" y1="582" x2="465.85" y2="582" stroke="#1B1815" strokeWidth="66" />
+          <line x1="792" y1="262" x2="658" y2="734" stroke="#D97757" strokeWidth="102" />
+        </g>
       </svg>
     </div>
   );

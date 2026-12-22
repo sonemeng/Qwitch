@@ -7,6 +7,10 @@
   </defs>
   <rect width="1024" height="1024" rx="228" ry="228" fill="url(#anBg)"/>
   <rect x="4" y="4" width="1016" height="1016" rx="224" ry="224" fill="none" stroke="#1B1815" stroke-opacity="0.10" stroke-width="8"/>
-  <path d="M 362.00 255.00 L 490.00 255.00 L 666.00 742.00 L 555.42 742.00 L 522.17 650.00 L 329.83 650.00 L 296.58 742.00 L 186.00 742.00 Z M 426.00 383.90 L 492.53 568.00 L 359.47 568.00 Z" fill-rule="evenodd" fill="#1B1815"/>
-  <polygon points="560.00,255.00 668.00,255.00 844.00,742.00 736.00,742.00" fill="#D97757"/>
+  <g fill="none" stroke-linecap="round">
+    <line x1="375.00" y1="262.00" x2="241.00" y2="734.00" stroke="#1B1815" stroke-width="102"/>
+    <line x1="375.00" y1="262.00" x2="509.00" y2="734.00" stroke="#1B1815" stroke-width="102"/>
+    <line x1="284.15" y1="582.00" x2="465.85" y2="582.00" stroke="#1B1815" stroke-width="66"/>
+    <line x1="792.00" y1="262.00" x2="658.00" y2="734.00" stroke="#D97757" stroke-width="102"/>
+  </g>
 </svg>
