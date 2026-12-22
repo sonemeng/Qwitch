@@ -49,7 +49,7 @@ export const backupMessages = {
   "backup.importPassphrase": "输入备份口令",
   "backup.importPreviewBtn": "解密并预览资产",
   "backup.previewing": "正在解密校验…",
-  "backup.previewSummary": "来自 {os}（Qwitch v{version}），创建于 {time}",
+  "backup.previewSummary": "来自 {os}（AI Nexus v{version}），创建于 {time}",
   "backup.sameMachineBadge": "同机恢复",
   "backup.crossMachineBadge": "异机迁移",
   "backup.downgradedWarn": "当前主密钥与备份不一致，已自动安全降级为异机清洗模式，不会尝试用新密钥解旧快照。",

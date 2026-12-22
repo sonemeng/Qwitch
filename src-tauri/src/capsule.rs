@@ -984,7 +984,7 @@ fn build_drawer_window(
         format!("{CAPSULE_URL}&role=drawer&side={side_str}")
     };
     let drawer = WebviewWindowBuilder::new(app, CAPSULE_DRAWER_LABEL, WebviewUrl::App(url.into()))
-        .title("Qwitch Capsule Drawer")
+        .title("AI Nexus Capsule Drawer")
         .inner_size(EXPANDED_W, EXPANDED_DEFAULT_H)
         .resizable(false)
         .decorations(false)
@@ -1096,7 +1096,7 @@ pub fn ensure_capsule_open(app: &AppHandle, settings: &AppSettingsDto) -> Result
         mode_str_from_code(initial_mode)
     );
     let handle = WebviewWindowBuilder::new(app, CAPSULE_LABEL, WebviewUrl::App(url.into()))
-        .title("Qwitch Capsule")
+        .title("AI Nexus Capsule")
         .inner_size(init_w, init_h)
         .resizable(false)
         .decorations(false)

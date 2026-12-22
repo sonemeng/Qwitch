@@ -26,14 +26,14 @@ export const updateMessages = {
   "update.noMatchedAsset": "目前平台未符合到直接安裝檔，請點擊「檢視 Release」手動下載",
   "update.viewRelease": "檢視 Release",
   "update.macStep1": "下載與晶片架構相符的 DMG（Apple Silicon 選 aarch64，Intel 選 x64）。",
-  "update.macStep2": "結束 Qwitch，打開 DMG，將 Qwitch 拖入「應用程式」並覆蓋舊版本。",
+  "update.macStep2": "結束 AI Nexus，打開 DMG，將 AI Nexus 拖入「應用程式」並覆蓋舊版本。",
   "update.macStep3Prefix": "首次打開如被攔截，執行",
   "update.macStep3Suffix": "，或在「隱私與安全性」中選擇「仍要打開」。",
   "update.upToDateBox": "目前已是最新版本，無需升級。",
 
   // ---- Audit Fix: Remaining Dynamic Copy ----
   "update.currentPlatform": "目前平台",
-  "update.hint.windowsInstaller": "將下載官方安裝檔並啟動安裝程式，Qwitch 會退出以便覆蓋安裝。若出現 SmartScreen 提示，請選擇「更多資訊 → 仍要執行」。",
-  "update.hint.macosDmg": "目前 macOS 套件未簽章/公證，無法安全自替換。請下載對應架構的 DMG，退出 Qwitch 後將應用程式拖入 /Applications 覆蓋，並執行 xattr -cr /Applications/Qwitch.app。",
+  "update.hint.windowsInstaller": "將下載官方安裝檔並啟動安裝程式，AI Nexus 會退出以便覆蓋安裝。若出現 SmartScreen 提示，請選擇「更多資訊 → 仍要執行」。",
+  "update.hint.macosDmg": "目前 macOS 套件未簽章/公證，無法安全自替換。請下載對應架構的 DMG，退出 AI Nexus 後將應用程式拖入 /Applications 覆蓋，並執行 xattr -cr /Applications/AI Nexus.app。",
   "update.hint.manual": "請前往 Release 頁面手動下載對應平台的安裝檔。",
 } as const;

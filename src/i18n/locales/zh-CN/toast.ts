@@ -9,7 +9,7 @@ export const toastMessages = {
   "toast.updateIncompleteInfo": "更新信息不完整，请前往设置页查看详情",
   "toast.updateFailed": "更新失败：{err}",
   "toast.updateInstallLabel": "立即更新到 v{version}",
-  "toast.updateInstallStarted": "安装程序已启动，Qwitch 即将退出以完成更新",
+  "toast.updateInstallStarted": "安装程序已启动，AI Nexus 即将退出以完成更新",
   "toast.updateDownloadLabel": "下载 v{version}",
   "toast.logsRefreshFailed": "{err}",
   "toast.logsLoadMoreFailed": "加载更多日志失败：{err}",

@@ -1,12 +1,12 @@
 // claim 域文案（key 前缀 "claim."）。
 export const claimMessages = {
   "claim.manual.title": "Finish check-in in the Doubao client",
-  "claim.manual.desc": "Open the client on this account and click \"Check in\" in the bottom-left popup; Qwitch verifies the result automatically.",
+  "claim.manual.desc": "Open the client on this account and click \"Check in\" in the bottom-left popup; AI Nexus verifies the result automatically.",
   "claim.manual.needsDesktop": "{label} can only be claimed while the desktop client is signed in as this account. \"Open client\" switches and launches it, then click \"Check in\" in the popup.",
   "claim.manual.whereHint": "No popup? Click the avatar at the top-left → sidebar \"Use Doubao for free\" → Check in.",
   "claim.manual.step1": "Open the client and switch to this account",
   "claim.manual.step2": "Click \"Check in\" in the bottom-left popup",
-  "claim.manual.step3": "Qwitch verifies the result automatically",
+  "claim.manual.step3": "AI Nexus verifies the result automatically",
   "claim.manual.open": "Open client",
   "claim.manual.switching": "Switching and launching the client…",
   "claim.manual.waitingTitle": "Client opened, waiting for check-in",

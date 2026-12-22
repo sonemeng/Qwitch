@@ -28,7 +28,7 @@ describe("localizeCompatIssue", () => {
       severity: "blocker",
       title: "缺少协议桥接路径",
       detail: "入口协议与出口协议之间没有可用的内核 IR 转换路径。",
-      suggestion: "请升级 Qwitch 内核",
+      suggestion: "请升级 AI Nexus 内核",
       params: { ingress: "openai_chat", egress: "anthropic_messages" },
     });
 

@@ -15,7 +15,7 @@ vi.mock("../../context/QwitchContext", () => ({
 const invoke = vi.fn().mockResolvedValue(undefined);
 vi.mock("@tauri-apps/api/core", () => ({ invoke: (...args: unknown[]) => invoke(...args) }));
 vi.mock("../../components/ToolBrandIcon", () => ({
-  QwitchLogo: () => null,
+  NexusLogo: () => null,
   ToolBrandIcon: () => null,
 }));
 vi.mock("../../components/UpdateBanner", () => ({ UpdateBanner: () => null }));

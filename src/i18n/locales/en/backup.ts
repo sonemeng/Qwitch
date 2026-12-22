@@ -49,7 +49,7 @@ export const backupMessages = {
   "backup.importPassphrase": "Enter Backup Passphrase",
   "backup.importPreviewBtn": "Decrypt & Preview",
   "backup.previewing": "Decrypting & verifying…",
-  "backup.previewSummary": "From {os} (Qwitch v{version}), created {time}",
+  "backup.previewSummary": "From {os} (AI Nexus v{version}), created {time}",
   "backup.sameMachineBadge": "Same-Machine Restore",
   "backup.crossMachineBadge": "Cross-Machine Migration",
   "backup.downgradedWarn": "Master key differs from backup; safely downgraded to cross-machine sanitization mode.",

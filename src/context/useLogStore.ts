@@ -293,7 +293,7 @@ export function useLogStore({ isTauriRuntime, showToast }: UseLogStoreArgs) {
         [
           JSON.stringify(
             {
-              app: "Qwitch",
+              app: "AI Nexus",
               exportedAt: new Date().toISOString(),
               scope,
               count: targetItems.length,

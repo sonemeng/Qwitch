@@ -130,7 +130,7 @@ pub async fn export_action_logs(
             Vec::new()
         };
         let payload = serde_json::json!({
-            "app": "Qwitch",
+            "app": "AI Nexus",
             "exportedAt": chrono::Utc::now().to_rfc3339(),
             "scope": scope_tag,
             "count": count,

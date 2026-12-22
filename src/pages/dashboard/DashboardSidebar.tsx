@@ -17,7 +17,7 @@ import {
   ShieldCheck,
   Sun,
 } from "lucide-react";
-import { QwitchLogo } from "../../components/ToolBrandIcon";
+import { NexusLogo } from "../../components/ToolBrandIcon";
 import { Tooltip } from "../../components/ui/Tooltip";
 import { useOptionalLogs } from "../../context/QwitchContext";
 import { useI18n } from "../../i18n";
@@ -155,7 +155,7 @@ export function DashboardSidebar({
                 onDoubleClick={isWindows ? onTitleBarDoubleClick : undefined}
                 className={isWindows ? "pt-2" : ""}
               >
-                <QwitchLogo size="md" bare />
+                <NexusLogo size="md" bare />
               </div>
               <Tooltip
                 side="right"
@@ -179,9 +179,9 @@ export function DashboardSidebar({
               className={`mb-3 flex items-center justify-between gap-2 px-1.5 ${isWindows ? "pt-2.5" : ""}`}
             >
               <div className="flex min-w-0 items-center gap-2.5">
-                <QwitchLogo size="md" />
+                <NexusLogo size="md" />
                 <div className="min-w-0">
-                  <div className="text-section leading-tight font-bold tracking-tight text-zinc-950 dark:text-zinc-50">Qwitch</div>
+                  <div className="text-section leading-tight font-bold tracking-tight text-zinc-950 dark:text-zinc-50">AI Nexus</div>
                   <div className="truncate text-label-xs text-zinc-500 dark:text-zinc-400">
                     {t("dashboard.tagline")}
                   </div>

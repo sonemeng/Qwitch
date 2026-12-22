@@ -1,21 +1,21 @@
 <div align="center">
 
-<img src="docs/assets/qwitch-icon.png" alt="Qwitch" width="112" />
+<img src="docs/assets/qwitch-icon.png" alt="AI Nexus" width="112" />
 
-# Qwitch
+# AI Nexus
 
 ### Local-First AI Subscription Vault & Multi-Agent Gateway.
 
 Track 5h/7d & monthly quotas, switch desktop/CLI logins safely, keep an eye on bottlenecks & live throughput with an optional floating cockpit, and route subscriptions + API keys with automatic 429 failover to Claude Code CLI, Codex, OpenCode, MiniMax Code, and Zed.<br>
 Accounts, credentials, usage metrics, and logs stay on your machine—encrypted locally, never uploaded to the cloud.
 
-[![Release](https://img.shields.io/github/v/release/LuckyOneTwoThree/Qwitch?label=release&color=111111)](https://github.com/LuckyOneTwoThree/Qwitch/releases/latest)
-[![CI](https://github.com/LuckyOneTwoThree/Qwitch/actions/workflows/ci.yml/badge.svg)](https://github.com/LuckyOneTwoThree/Qwitch/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/LuckyOneTwoThree/Qwitch?label=release&color=111111)](https://github.com/sonemeng/Qwitch/releases/latest)
+[![CI](https://github.com/sonemeng/Qwitch/actions/workflows/ci.yml/badge.svg)](https://github.com/sonemeng/Qwitch/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)
 ![macOS](https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-0078D4?logo=windows&logoColor=white)
 
-**[⬇ Download Release](https://github.com/LuckyOneTwoThree/Qwitch/releases/latest)**
+**[⬇ Download Release](https://github.com/sonemeng/Qwitch/releases/latest)**
 
 [简体中文](README.md) · **English**
 
@@ -32,7 +32,7 @@ Accounts, credentials, usage metrics, and logs stay on your machine—encrypted 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/dashboard-dark.png?v=3">
-  <img src="docs/assets/screenshots/dashboard-light.png?v=3" width="900" alt="Qwitch main window: account quotas, daily check-in status, and desktop account switching">
+  <img src="docs/assets/screenshots/dashboard-light.png?v=3" width="900" alt="AI Nexus main window: account quotas, daily check-in status, and desktop account switching">
 </picture>
 
 <p align="center"><sub>Main window · Account quotas and daily check-in overview (follows system light/dark theme)</sub></p>
@@ -40,12 +40,12 @@ Accounts, credentials, usage metrics, and logs stay on your machine—encrypted 
 
 ## How It Works
 
-Qwitch brings multi-tool account assets, a local multi-protocol gateway, and Agent config wiring into one desktop app—keeping all traffic on `127.0.0.1` loopback.
+AI Nexus brings multi-tool account assets, a local multi-protocol gateway, and Agent config wiring into one desktop app—keeping all traffic on `127.0.0.1` loopback.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/diagrams/architecture-en-dark.svg">
-    <img src="docs/assets/diagrams/architecture-en-light.svg" width="900" alt="Qwitch overall architecture: Agents connect via the local 3-protocol gateway and account pool to subscription accounts, API assets, and dual-end plugins">
+    <img src="docs/assets/diagrams/architecture-en-light.svg" width="900" alt="AI Nexus overall architecture: Agents connect via the local 3-protocol gateway and account pool to subscription accounts, API assets, and dual-end plugins">
   </picture>
   <br><sub>Architecture · Agents connect through the local 3-protocol gateway &amp; account pool to subscriptions, API assets, and plugins</sub>
 </p>
@@ -56,11 +56,11 @@ Qwitch brings multi-tool account assets, a local multi-protocol gateway, and Age
 - **Agent Wiring**: Writes config transactionally for built-in desktop/CLI Agents (Claude Code CLI, Codex CLI & Desktop, OpenCode, Claude Desktop, DeepSeek Harness, MiMo Code, MiniMax Code, ZCode, Hermes Agent) plus declarative plugins (e.g. Zed, Qoder) with encrypted backups, post-write self-checks, and clean restore.
 - **Plugin Architecture V2**: Built-in subscription tools and built-in Agents share one manifest and compatibility engine and can be added, disabled, removed, or reordered in the Plugin Center; external plugins (directory / `.zip` / declarative `.json`) stay disabled by default.
 
-Built for people juggling multiple AI tools, accounts, or desktop/CLI Agents. If you only use one account in one official client, it won't add much. Qwitch intentionally does not do cloud sync, team sharing, remote gateways, or bulk registration, and never bypasses platform billing or limits.
+Built for people juggling multiple AI tools, accounts, or desktop/CLI Agents. If you only use one account in one official client, it won't add much. AI Nexus intentionally does not do cloud sync, team sharing, remote gateways, or bulk registration, and never bypasses platform billing or limits.
 
 ## Quick Start
 
-1. **Install**: Download the installer for your platform from [Releases](https://github.com/LuckyOneTwoThree/Qwitch/releases/latest) (macOS Apple Silicon 11+ / Intel 10.15+, Windows x64 10+).
+1. **Install**: Download the installer for your platform from [Releases](https://github.com/sonemeng/Qwitch/releases/latest) (macOS Apple Silicon 11+ / Intel 10.15+, Windows x64 10+).
 2. **First-run onboarding**: On first launch, a 3-step full-window wizard walks you through picking a starter preset (Global / China / Auto-detected / All), subscription tools, and wired Agents, with a live `127.0.0.1:8187` routing topology preview. Migrating from another machine? You can restore an encrypted backup directly from Step 1, or re-open the wizard anytime from **Settings → Plugins**.
 3. **Import accounts**: Go to **Accounts → Import Account**, pick a tool, and sign in via OAuth/web login, read from the local client, or paste a token.
 4. **Check quotas & claim**: Account cards display 5h/7d rolling windows, monthly quotas, billing cycles, or daily check-ins; click **Claim** or use top-bar batch actions.
@@ -68,7 +68,7 @@ Built for people juggling multiple AI tools, accounts, or desktop/CLI Agents. If
 6. **Wire up Agents (optional)**: Start the local gateway (off by default), select models, set defaults and failover order, then restart your desktop client (CLI Agents pick up changes on the next invocation).
 7. **Floating cockpit & quota alerts (optional)**: Enable the edge cockpit under **Settings → General → Desktop & startup → Floating cockpit**; enable low-quota / recovery / upstream-error alerts and tune the threshold under **Settings → Automation & Logs → Quota alerts & cockpit notifications**. Both are off by default and neither turns on background polling.
 
-> Installers are currently unsigned. On macOS, follow the [FAQ](#faq) if Gatekeeper blocks first launch; on Windows, SmartScreen may prompt "Run anyway". On startup, Qwitch checks GitHub Releases for updates—Windows verifies SHA-256 before auto-updating, while macOS points to the matching architecture installer and Gatekeeper instructions.
+> Installers are currently unsigned. On macOS, follow the [FAQ](#faq) if Gatekeeper blocks first launch; on Windows, SmartScreen may prompt "Run anyway". On startup, AI Nexus checks GitHub Releases for updates—Windows verifies SHA-256 before auto-updating, while macOS points to the matching architecture installer and Gatekeeper instructions.
 
 ## Core Capabilities
 
@@ -259,7 +259,7 @@ Notes:
 - **Claude Pro / Max (Compliance Mode)**: To respect Anthropic Consumer Terms of Service and prevent account bans, `claude_sub` is intentionally restricted to 5h/7d quota monitoring and safe local Claude Code account switching—cross-tool OAuth proxying is disabled by default.
 - **Doubao Work**: Native HTTP/SSE upstream with streaming/non-streaming support and temporary conversation cleanup. Desktop switching requires associating the local profile first (saving a full profile snapshot); writing cookies alone is not enough.
 - **CodeArts**: Huawei Cloud signed upstream supporting `USER_LOGIN` daily check-in. Local read-only credentials participate in pool scheduling without consuming single-use `refreshToken`s; macOS supports two-way switching and captures rotated tokens automatically.
-- **API Assets probing**: Beyond listing models, Qwitch sends a minimal completion request to prevent false positives on zero-balance or unauthorized keys; accounts are degraded only on explicit upstream rejection (401/402/403).
+- **API Assets probing**: Beyond listing models, AI Nexus sends a minimal completion request to prevent false positives on zero-balance or unauthorized keys; accounts are degraded only on explicit upstream rejection (401/402/403).
 
 <details>
 <summary>API Assets view: Provider directory + details (dark)</summary>
@@ -270,25 +270,25 @@ Notes:
 
 ### Wired Agents
 
-Qwitch writes configuration directly for built-in desktop / CLI Agents, ships declarative plugins in [`qwitch-plugins/`](qwitch-plugins/) (such as Zed and Qoder), and exposes quick-copy presets for popular IDE extensions.
+AI Nexus writes configuration directly for built-in desktop / CLI Agents, ships declarative plugins in [`qwitch-plugins/`](qwitch-plugins/) (such as Zed and Qoder), and exposes quick-copy presets for popular IDE extensions.
 
-| Agent | Protocol | What Qwitch Writes |
+| Agent | Protocol | What AI Nexus Writes |
 | --- | --- | --- |
 | **Claude Code CLI** | Anthropic Messages | Patches `~/.claude/settings.json` (or `$CLAUDE_CONFIG_DIR/settings.json`) `env` (`ANTHROPIC_BASE_URL` without `/v1`, `ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_MODEL`), preserving existing permissions and env vars; effective on each new CLI invocation. |
 | **Codex (CLI & Desktop)** | OpenAI Responses | Writes an isolated `qwitch` provider and model catalog in `~/.codex/config.toml` + `~/.codex/qwitch_models.json` (including `stream_idle_timeout_ms = 600000`); works for CLI-only setups too. |
 | **OpenCode** | OpenAI Chat | Writes the `qwitch` provider into `opencode.jsonc` / `opencode.json`, supporting both v1 (`provider`) and v2 (`providers`) schemas. |
 | **Claude Desktop** | Anthropic Messages | Writes gateway config; non-Anthropic models are aliased as `mythos-qwitch-*` to pass the whitelist; macOS uses an isolated copy (`Claude-3p/`) without touching the stock app. |
-| **DeepSeek Harness (DSH)** | OpenAI Chat | Patches `llm-pi-ai` and credentials inside the selected profile, touching only Qwitch-managed sections. |
+| **DeepSeek Harness (DSH)** | OpenAI Chat | Patches `llm-pi-ai` and credentials inside the selected profile, touching only AI Nexus-managed sections. |
 | **MiMo Code** | OpenAI Chat | Writes `~/.config/mimocode/mimocode.jsonc`; takes effect after restart. |
 | **MiniMax Code (mcode CLI)** | OpenAI Chat | Patches managed `custom_provider.qwitch` block and `defaultModel` in `~/.minimax/config.yaml` (or `$MINIMAX_HOME/config.yaml`), preserving existing providers and YAML anchors; takes effect after restart. |
 | **ZCode** | Anthropic Messages | Writes `~/.zcode/v2/config.json` and `provider_config.json`; takes effect after restart. |
 | **Hermes Agent** | OpenAI Chat | Writes `providers.qwitch` and the primary `model` route in `~/.hermes/config.yaml` (or `$HERMES_HOME/config.yaml`) and syncs existing named profile configs, preserving comments, other providers, and `_config_version`; takes effect after restart. |
-| **Zed / Qoder (Declarative Plugins)** | OpenAI Chat | Available in [`qwitch-plugins/ingress/`](qwitch-plugins/ingress/) to wire Zed (`language_models.openai_compatible.qwitch`) or Qoder without modifying Qwitch core. |
+| **Zed / Qoder (Declarative Plugins)** | OpenAI Chat | Available in [`qwitch-plugins/ingress/`](qwitch-plugins/ingress/) to wire Zed (`language_models.openai_compatible.qwitch`) or Qoder without modifying AI Nexus core. |
 | **Generic Endpoint** | OpenAI / Anthropic | One-click copy tabs for **Shell Env**, **Cline / Roo / Kilo**, and **Cursor / Windsurf**. |
 
-Every write creates an encrypted backup and previews the diff first; if parsing the existing file fails, Qwitch aborts instead of overwriting with an empty config. After writing, Qwitch runs a post-write self-check against the target client's real schema constraints (enum values, required fields, provider schema generation) and rolls back with the exact offending field if anything fails.
+Every write creates an encrypted backup and previews the diff first; if parsing the existing file fails, AI Nexus aborts instead of overwriting with an empty config. After writing, AI Nexus runs a post-write self-check against the target client's real schema constraints (enum values, required fields, provider schema generation) and rolls back with the exact offending field if anything fails.
 
-Need to wire another OpenAI/Anthropic-compatible IDE or CLI? You can add a declarative **Ingress Plugin** without modifying Qwitch—see [Plugin Extensions](#plugin-extensions-v2-architecture).
+Need to wire another OpenAI/Anthropic-compatible IDE or CLI? You can add a declarative **Ingress Plugin** without modifying AI Nexus—see [Plugin Extensions](#plugin-extensions-v2-architecture).
 
 <details>
 <summary>Config file paths by Agent</summary>
@@ -309,21 +309,21 @@ Need to wire another OpenAI/Anthropic-compatible IDE or CLI? You can add a decla
 
 ## Security & Privacy
 
-Qwitch has no cloud account and collects zero telemetry. Accounts, credentials, session snapshots, pool configs, usage metrics, and action logs all stay local.
+AI Nexus has no cloud account and collects zero telemetry. Accounts, credentials, session snapshots, pool configs, usage metrics, and action logs all stay local.
 
 **What leaves your machine**
 
 - Quota checks, check-ins, account switches, and gateway model calls talk directly to the corresponding tool's servers using that account's credentials; background credential keepalive also calls auth/refresh endpoints every 20 minutes (starting 45 seconds after launch; paused during migration freeze mode).
-- Agent model requests are forwarded upstream through the local gateway; Qwitch records only model, account, latency, and token usage—never prompts or responses.
+- Agent model requests are forwarded upstream through the local gateway; AI Nexus records only model, account, latency, and token usage—never prompts or responses.
 - On startup, the main window and tray each perform one silent check against GitHub Releases with no account or usage data.
 
 **What stays local**
 
 - Credentials and Agent config backups are encrypted with AES-256-GCM bound to account context (AAD); deleted records are zeroed on SQLite pages.
 - Exported `.qwitch-backup` files are encrypted with PBKDF2-HMAC-SHA256 (600,000 iterations) + AES-256-GCM; migration mode strips machine-bound session blobs by default.
-- The master key prefers your OS keychain; Windows/Linux never write plaintext when the keychain is available, while macOS keeps a `0600` recovery mirror (`master.key`). If no matching master key is found for existing encrypted data, Qwitch **refuses to start** rather than overwriting data with a new key.
+- The master key prefers your OS keychain; Windows/Linux never write plaintext when the keychain is available, while macOS keeps a `0600` recovery mirror (`master.key`). If no matching master key is found for existing encrypted data, AI Nexus **refuses to start** rather than overwriting data with a new key.
 - Database and export files default to current-user-only permissions; logs and error chains redact emails, phone numbers, UIDs, cookies, and tokens.
-- If a legacy security migration is incomplete on startup, Qwitch displays a warning dialog listing degraded protections without blocking startup.
+- If a legacy security migration is incomplete on startup, AI Nexus displays a warning dialog listing degraded protections without blocking startup.
 
 **Gateway & config protection**
 
@@ -344,16 +344,16 @@ Upgrading from the legacy `Quiver` name automatically migrates the data director
 ## FAQ
 
 <details>
-<summary><b>macOS says "Qwitch is damaged" or "cannot verify developer"</b></summary>
+<summary><b>macOS says "AI Nexus is damaged" or "cannot verify developer"</b></summary>
 
-Drag `Qwitch.app` into `/Applications` first—do not run it directly from Downloads or the mounted DMG.
+Drag `AI Nexus.app` into `/Applications` first—do not run it directly from Downloads or the mounted DMG.
 
 If macOS says it cannot verify the developer: open **System Settings → Privacy & Security**, click **Open Anyway** under Security, then double-click the app to confirm.
 
 If macOS says the app is damaged (quarantine attribute):
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/Qwitch.app
+xattr -dr com.apple.quarantine /Applications/AI Nexus.app
 ```
 
 </details>
@@ -361,7 +361,7 @@ xattr -dr com.apple.quarantine /Applications/Qwitch.app
 <details>
 <summary><b>Startup error: Master key mismatch</b></summary>
 
-Qwitch detected existing encrypted data but could not find a master key matching the fingerprint and ciphertext sample, so it **refuses to start** instead of generating a new key that would corrupt old data. Restore the original keychain entry (on macOS, check the `0600` `master.key` mirror in the data directory; on Windows/Linux, check Credential Manager / Secret Service). If unrecoverable, clear the data directory and re-import your accounts. Do not delete key or database files prematurely.
+AI Nexus detected existing encrypted data but could not find a master key matching the fingerprint and ciphertext sample, so it **refuses to start** instead of generating a new key that would corrupt old data. Restore the original keychain entry (on macOS, check the `0600` `master.key` mirror in the data directory; on Windows/Linux, check Credential Manager / Secret Service). If unrecoverable, clear the data directory and re-import your accounts. Do not delete key or database files prematurely.
 
 </details>
 
@@ -375,7 +375,7 @@ At least one legacy migration step (salted credential fingerprints, AAD cipherte
 <details>
 <summary><b>How do already-open Agents pick up a gateway port change?</b></summary>
 
-When you change the port, Qwitch checks availability, restarts the gateway, and rewrites all wired Agent configs. Clients that load configs on startup (Claude Desktop, Codex, MiMo Code, ZCode, Hermes Agent) can be batch-restarted under **Settings → Client Environment** or individually restarted in **Agent Wiring**; Claude Code CLI picks up the new port on its next invocation.
+When you change the port, AI Nexus checks availability, restarts the gateway, and rewrites all wired Agent configs. Clients that load configs on startup (Claude Desktop, Codex, MiMo Code, ZCode, Hermes Agent) can be batch-restarted under **Settings → Client Environment** or individually restarted in **Agent Wiring**; Claude Code CLI picks up the new port on its next invocation.
 
 </details>
 
@@ -421,7 +421,7 @@ Releases are triggered by `v*` tags: CI validates version alignment across all m
 | Quality gates | cargo fmt / clippy `-D warnings` / test, cargo audit, tsc, ESLint, Vitest, wiremock, npm audit, `audit:i18n` / `audit:ui` |
 
 ```
-Qwitch/
+AI Nexus/
 ├─ src/                      # Frontend
 │  ├─ pages/                 # Dashboard main window / TrayPopover
 │  │  └─ dashboard/          # ApiAssetsView / AgentBindingsView / RoutingTraceView / LogsView / SettingsView
@@ -488,7 +488,7 @@ Every backend IPC command is declared in `lib.rs` (`generate_handler!`) and expl
 
 - **Claude Pro / Max (Compliance Mode)**: Cross-tool OAuth gateway proxying is intentionally disabled; limited to 5h/7d quota tracking and safe local Claude Code credential switching.
 - **CodeArts switching** requires a local session snapshot: the switch button appears after logging into the desktop client and running a local import once; writes back via `safeStorage` re-encryption (macOS only due to Windows DPAPI limits) and captures the outgoing account's latest `refreshToken` before switching. Standalone OAuth accounts have no snapshot and cannot switch desktop logins, though they still participate in gateway pools.
-- **Doubao Work check-in** is strictly manual from the account card or drawer: Qwitch guides you to open the desktop client (switching to that account if needed) to complete check-in and polls for completion, without background HTTP or batch/auto claims. Campaigns reset daily per account with no per-device daily block.
+- **Doubao Work check-in** is strictly manual from the account card or drawer: AI Nexus guides you to open the desktop client (switching to that account if needed) to complete check-in and polls for completion, without background HTTP or batch/auto claims. Campaigns reset daily per account with no per-device daily block.
 - **Doubao multi-account detection** tracks `Local State.profile.last_used`; associating local follows the active client profile, and switching updates the active profile accordingly.
 
 </details>
@@ -497,7 +497,7 @@ Every backend IPC command is declared in `lib.rs` (`generate_handler!`) and expl
 
 Issues and PRs are welcome. Before opening a PR, make sure `npm run verify`, `cargo test`, and `cargo clippy --all-targets -- -D warnings` pass. Use conventional commit prefixes (`feat:`, `fix:`, `docs:`, etc.) and describe your changes and verification steps in the PR.
 
-Found a bug, a broken tool/Agent integration, or want to discuss a feature? Open an [Issue](https://github.com/LuckyOneTwoThree/Qwitch/issues).
+Found a bug, a broken tool/Agent integration, or want to discuss a feature? Open an [Issue](https://github.com/sonemeng/Qwitch/issues).
 
 ## Acknowledgements
 
@@ -505,8 +505,8 @@ Thanks to the [LINUX DO](https://linux.do/) community for open-source support, p
 
 ## License & Disclaimer
 
-[MIT](LICENSE) © Qwitch Contributors
+[MIT](LICENSE) © AI Nexus Contributors
 
-Qwitch is intended solely for managing accounts you legitimately own. Do not use it for bulk registration, account resale, billing bypass, or circumventing platform limits. You are solely responsible for any account anomalies or compliance risks resulting from its use.
+AI Nexus is intended solely for managing accounts you legitimately own. Do not use it for bulk registration, account resale, billing bypass, or circumventing platform limits. You are solely responsible for any account anomalies or compliance risks resulting from its use.
 
-Qwitch is not affiliated with Trae, WorkBuddy, Qoder, MiniMax, LobsterAI, Doubao, Huawei Cloud, GitHub, OpenAI, Anthropic, Codex, or Claude.
+AI Nexus is not affiliated with Trae, WorkBuddy, Qoder, MiniMax, LobsterAI, Doubao, Huawei Cloud, GitHub, OpenAI, Anthropic, Codex, or Claude.

@@ -71,7 +71,7 @@ export const cardMessages = {
   "card.deleteDesc": "將從本機加密庫永久移除該帳號（{uid}）及其額度快照，此操作不可撤銷（不會刪除官方桌面端帳號）。",
   "card.deleteConfirm": "確認刪除",
   "card.mismatchTitle": "本機目前登入的是另一個帳號",
-  "card.mismatchDesc": "本機 {tool} 目前登入：{localName}（{localUid}）；這張卡片是「{label}」（{uid}）。若要讓「{label}」可切號，請先在用戶端登入它；也可以把本機帳號直接匯入為新的 Qwitch 帳號。",
+  "card.mismatchDesc": "本機 {tool} 目前登入：{localName}（{localUid}）；這張卡片是「{label}」（{uid}）。若要讓「{label}」可切號，請先在用戶端登入它；也可以把本機帳號直接匯入為新的 AI Nexus 帳號。",
   "card.mismatchConfirm": "匯入本機帳號",
 
   // ---- Phase 5: Account Views / Dashboard / Logs / Routing ----

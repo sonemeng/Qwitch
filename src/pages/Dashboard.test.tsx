@@ -93,7 +93,7 @@ vi.mock("../components/ColdSwitchModal", () => ({ ColdSwitchModal: () => null })
 vi.mock("../components/ImportAccountModal", () => ({ ImportAccountModal: () => null }));
 vi.mock("../components/ui/ConfirmDialog", () => ({ ConfirmDialog: () => null }));
 vi.mock("../components/ToolBrandIcon", () => ({
-  QwitchLogo: () => null,
+  NexusLogo: () => null,
   ToolBrandIcon: () => null,
 }));
 vi.mock("./dashboard/LogsView", () => ({

@@ -205,12 +205,21 @@ fn find_checksums_asset(assets: &[GithubAsset]) -> Option<&GithubAsset> {
 #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
 fn parse_checksum(text: &str, file_name: &str) -> Option<String> {
     text.lines().find_map(|line| {
-        let mut parts = line.split_whitespace();
-        let hash = parts.next()?;
-        if hash.len() != 64 || !hash.bytes().all(|b| b.is_ascii_hexdigit()) {
+        // sha256sum 的文本模式用「hash + 两个空格 + 文件名」，文件名可能含空格
+        // （例如 productName 为 "AI Nexus" 的 AI Nexus_0.13.0_x64-setup.exe），
+        // 因此不能用 split_whitespace 取 name，只按前 64 位哈希后的首个空白切分。
+        if line.len() < 66 || !line.is_char_boundary(64) {
             return None;
         }
-        let name = parts.next()?.trim_start_matches('*');
+        let hash = &line[..64];
+        if !hash.bytes().all(|b| b.is_ascii_hexdigit()) {
+            return None;
+        }
+        let rest = &line[64..];
+        if !rest.chars().next().is_some_and(char::is_whitespace) {
+            return None;
+        }
+        let name = rest.trim_start().trim_start_matches('*');
         if name == file_name || name.ends_with(&format!("/{file_name}")) {
             Some(hash.to_ascii_lowercase())
         } else {
@@ -245,9 +254,9 @@ fn expected_asset_name_for(version: &str, os: &str, arch: &str) -> Option<String
     match os {
         "macos" => {
             let suffix = if arch == "aarch64" { "aarch64" } else { "x64" };
-            Some(format!("Qwitch_{version}_{suffix}.dmg"))
+            Some(format!("AI Nexus_{version}_{suffix}.dmg"))
         }
-        "windows" => Some(format!("Qwitch_{version}_x64-setup.exe")),
+        "windows" => Some(format!("AI Nexus_{version}_x64-setup.exe")),
         _ => None,
     }
 }
@@ -848,36 +857,36 @@ mod tests {
     #[test]
     fn update_asset_selection_is_arch_specific() {
         let assets = vec![
-            asset("Qwitch_0.2.1_aarch64.dmg"),
-            asset("Qwitch_0.2.1_x64.dmg"),
-            asset("Qwitch_0.2.1_x64-setup.exe"),
+            asset("AI Nexus_0.2.1_aarch64.dmg"),
+            asset("AI Nexus_0.2.1_x64.dmg"),
+            asset("AI Nexus_0.2.1_x64-setup.exe"),
             asset("SHA256SUMS.txt"),
         ];
         assert_eq!(
             pick_asset_for(&assets, "macos", "aarch64").map(|a| a.name.as_str()),
-            Some("Qwitch_0.2.1_aarch64.dmg")
+            Some("AI Nexus_0.2.1_aarch64.dmg")
         );
         assert_eq!(
             pick_asset_for(&assets, "macos", "x86_64").map(|a| a.name.as_str()),
-            Some("Qwitch_0.2.1_x64.dmg")
+            Some("AI Nexus_0.2.1_x64.dmg")
         );
         assert_eq!(
             pick_asset_for(&assets, "windows", "x86_64").map(|a| a.name.as_str()),
-            Some("Qwitch_0.2.1_x64-setup.exe")
+            Some("AI Nexus_0.2.1_x64-setup.exe")
         );
         assert!(find_checksums_asset(&assets).is_some());
 
         assert_eq!(
             expected_asset_name_for("0.2.1", "macos", "aarch64").as_deref(),
-            Some("Qwitch_0.2.1_aarch64.dmg")
+            Some("AI Nexus_0.2.1_aarch64.dmg")
         );
         assert_eq!(
             expected_asset_name_for("0.2.1", "macos", "x86_64").as_deref(),
-            Some("Qwitch_0.2.1_x64.dmg")
+            Some("AI Nexus_0.2.1_x64.dmg")
         );
         assert_eq!(
             expected_asset_name_for("0.2.1", "windows", "x86_64").as_deref(),
-            Some("Qwitch_0.2.1_x64-setup.exe")
+            Some("AI Nexus_0.2.1_x64-setup.exe")
         );
     }
 
@@ -887,23 +896,23 @@ mod tests {
         let h2 = "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210";
         let text = format!(
             "\
-{h1}  Qwitch_0.2.1_x64-setup.exe
-{h2}  *Qwitch_0.2.1_aarch64.dmg
-short123  Qwitch_0.2.1_short.dmg
-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz  Qwitch_0.2.1_badhex.dmg
+{h1}  AI Nexus_0.2.1_x64-setup.exe
+{h2}  *AI Nexus_0.2.1_aarch64.dmg
+short123  AI Nexus_0.2.1_short.dmg
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz  AI Nexus_0.2.1_badhex.dmg
 "
         );
         assert_eq!(
-            parse_checksum(&text, "Qwitch_0.2.1_x64-setup.exe").as_deref(),
+            parse_checksum(&text, "AI Nexus_0.2.1_x64-setup.exe").as_deref(),
             Some(h1)
         );
         assert_eq!(
-            parse_checksum(&text, "Qwitch_0.2.1_aarch64.dmg").as_deref(),
+            parse_checksum(&text, "AI Nexus_0.2.1_aarch64.dmg").as_deref(),
             Some(h2)
         );
-        assert!(parse_checksum(&text, "Qwitch_0.2.1_short.dmg").is_none());
-        assert!(parse_checksum(&text, "Qwitch_0.2.1_badhex.dmg").is_none());
-        assert!(parse_checksum(&text, "Qwitch_0.2.0_x64.dmg").is_none());
+        assert!(parse_checksum(&text, "AI Nexus_0.2.1_short.dmg").is_none());
+        assert!(parse_checksum(&text, "AI Nexus_0.2.1_badhex.dmg").is_none());
+        assert!(parse_checksum(&text, "AI Nexus_0.2.0_x64.dmg").is_none());
     }
 
     fn sample_latest(version: &str) -> AppUpdateInfo {
@@ -914,9 +923,9 @@ zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz  Qwitch_0.2.1_b
             release_url: "https://github.com/sonemeng/Qwitch/releases".to_string(),
             release_notes: String::new(),
             published_at: None,
-            asset_name: Some("Qwitch_0.4.0_x64-setup.exe".to_string()),
+            asset_name: Some("AI Nexus_0.4.0_x64-setup.exe".to_string()),
             asset_url: Some(
-                "https://github.com/sonemeng/Qwitch/releases/download/v0.4.0/Qwitch_0.4.0_x64-setup.exe"
+                "https://github.com/sonemeng/Qwitch/releases/download/v0.4.0/AI Nexus_0.4.0_x64-setup.exe"
                     .to_string(),
             ),
             asset_size: Some(1024),
@@ -935,7 +944,7 @@ zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz  Qwitch_0.2.1_b
     #[test]
     fn update_target_rejects_downgrade_and_same_version() {
         let latest = sample_latest("0.4.0");
-        let name = "Qwitch_0.4.0_x64-setup.exe";
+        let name = "AI Nexus_0.4.0_x64-setup.exe";
         let url = latest.asset_url.as_deref().unwrap();
         let ck = latest.checksums_url.as_deref();
 
@@ -952,13 +961,13 @@ zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz  Qwitch_0.2.1_b
     #[test]
     fn update_target_rejects_asset_and_checksum_mismatch() {
         let latest = sample_latest("0.4.0");
-        let name = "Qwitch_0.4.0_x64-setup.exe";
+        let name = "AI Nexus_0.4.0_x64-setup.exe";
         let url = latest.asset_url.as_deref().unwrap();
         let ck = latest.checksums_url.as_deref();
 
         // 资产名不一致（例如指向旧版本安装包）
         assert!(
-            validate_update_target(&latest, "0.3.0", "Qwitch_0.1.0_x64-setup.exe", url, ck)
+            validate_update_target(&latest, "0.3.0", "AI Nexus_0.1.0_x64-setup.exe", url, ck)
                 .is_err()
         );
         // 下载地址不一致
@@ -966,7 +975,7 @@ zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz  Qwitch_0.2.1_b
             &latest,
             "0.3.0",
             name,
-            "https://github.com/sonemeng/Qwitch/releases/download/v0.1.0/Qwitch_0.4.0_x64-setup.exe",
+            "https://github.com/sonemeng/Qwitch/releases/download/v0.1.0/AI Nexus_0.4.0_x64-setup.exe",
             ck
         )
         .is_err());
@@ -1008,7 +1017,7 @@ zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz  Qwitch_0.2.1_b
         assert!(validate_github_url("https://example.com/x").is_err());
         assert!(validate_github_url("https://evilgithub.com/x").is_err());
         assert!(sanitize_asset_name("../evil.exe").is_err());
-        assert!(sanitize_asset_name("Qwitch_0.2.1_x64-setup.exe").is_ok());
+        assert!(sanitize_asset_name("AI Nexus_0.2.1_x64-setup.exe").is_ok());
     }
 
     #[test]
@@ -1021,9 +1030,9 @@ zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz  Qwitch_0.2.1_b
                 published_at: Some("2026-11-20T01:00:00Z".to_string()),
                 assets: vec![
                     GithubAsset {
-                        name: "Qwitch_0.2.4_aarch64.dmg".to_string(),
+                        name: "AI Nexus_0.2.4_aarch64.dmg".to_string(),
                         browser_download_url: format!(
-                            "https://github.com/{REPO}/releases/download/{tag}/Qwitch_0.2.4_aarch64.dmg"
+                            "https://github.com/{REPO}/releases/download/{tag}/AI Nexus_0.2.4_aarch64.dmg"
                         ),
                         size: 12_345_678,
                     },
@@ -1037,7 +1046,7 @@ zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz  Qwitch_0.2.1_b
             assert_eq!(info.release_notes, "## Release Notes\n- Bug fixes");
             assert_eq!(info.published_at.as_deref(), Some("2026-11-20T01:00:00Z"));
             assert_eq!(info.asset_size, Some(12_345_678));
-            assert_eq!(info.asset_name.as_deref(), Some("Qwitch_0.2.4_aarch64.dmg"));
+            assert_eq!(info.asset_name.as_deref(), Some("AI Nexus_0.2.4_aarch64.dmg"));
             assert!(info.checksums_url.is_some());
         }
     }
@@ -1064,9 +1073,9 @@ zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz  Qwitch_0.2.1_b
             html_url: format!("https://github.com/{REPO}/releases/tag/v0.3.0"),
             published_at: None,
             assets: vec![GithubAsset {
-                name: "Qwitch_0.3.0_x64-setup.exe".to_string(),
+                name: "AI Nexus_0.3.0_x64-setup.exe".to_string(),
                 browser_download_url: format!(
-                    "https://github.com/{REPO}/releases/download/v0.3.0/Qwitch_0.3.0_x64-setup.exe"
+                    "https://github.com/{REPO}/releases/download/v0.3.0/AI Nexus_0.3.0_x64-setup.exe"
                 ),
                 size: 1024,
             }],

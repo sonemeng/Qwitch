@@ -80,54 +80,39 @@ export const ToolBrandIcon = React.memo(function ToolBrandIcon({
   );
 });
 
-export function QwitchLogo({
+export function NexusLogo({
   size = "md",
   bare = false,
 }: {
   size?: "sm" | "md";
-  /** 去掉白色底板/描边，仅保留 Q 字形，用于折叠图标栏等需要与线性图标统一的场景 */
+  /** 去掉外层底衬/描边，仅保留图形，用于折叠图标栏等场景 */
   bare?: boolean;
 }) {
   // React useId 默认包含冒号（:r0:），作为 SVG url(#id) 引用时部分 WebKit 版本会解析失败
   const uid = useId().replace(/:/g, "");
-  const bgId = `${uid}-qwBg`;
-  const inkId = `${uid}-qwInk`;
-  const emeraldId = `${uid}-qwEmerald`;
-  const box = size === "sm" ? "h-5 w-5 rounded-inner" : "h-8 w-8 rounded-xl";
+  const bgId = `${uid}-anBg`;
+  const box = size === "sm" ? "h-5 w-5" : "h-8 w-8";
   const bareBox = size === "sm" ? "h-5 w-5" : "h-7 w-7";
   return (
     <div
       className={
         bare
           ? `inline-flex shrink-0 items-center justify-center ${bareBox}`
-          : `inline-flex shrink-0 items-center justify-center overflow-hidden bg-[#F8FAFC] shadow-xs ring-1 ring-black/10 dark:ring-white/15 ${box}`
+          : `inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl shadow-xs ring-1 ring-black/10 dark:ring-white/15 ${box}`
       }
       aria-hidden="true"
     >
       <svg viewBox="0 0 1024 1024" className="h-full w-full">
         <defs>
-          <linearGradient id={bgId} x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="100%" stopColor="#EDF1F5" />
-          </linearGradient>
-          <linearGradient id={inkId} x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#1E242E" />
-            <stop offset="100%" stopColor="#0F1319" />
-          </linearGradient>
-          <linearGradient id={emeraldId} x1="15%" y1="10%" x2="85%" y2="90%">
-            <stop offset="0%" stopColor="#10B981" />
-            <stop offset="100%" stopColor="#059669" />
+          <linearGradient id={bgId} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FAF9F5" />
+            <stop offset="100%" stopColor="#F0EBE2" />
           </linearGradient>
         </defs>
-        {!bare && <rect width="1024" height="1024" fill={`url(#${bgId})`} />}
-        <path
-          fill={`url(#${inkId})`}
-          d="M 673.06 262.94 A 290.00 290.00 0 0 0 262.94 673.06 L 354.86 581.14 A 160.00 160.00 0 0 1 581.14 354.86 Z"
-        />
-        <path
-          fill={`url(#${emeraldId})`}
-          d="M 735.06 324.94 A 290.00 290.00 0 0 1 820.00 530.00 L 820.00 786.00 Q 820.00 820.00 786.00 820.00 L 530.00 820.00 A 290.00 290.00 0 0 1 324.94 735.06 L 416.86 643.14 A 160.00 160.00 0 0 0 643.14 416.86 Z"
-        />
+        <rect width="1024" height="1024" rx="228" fill={`url(#${bgId})`} />
+        <rect x="8" y="8" width="1008" height="1008" rx="222" fill="none" stroke="#1B1815" strokeOpacity="0.10" strokeWidth="8" />
+        <path d="M 362.00 255.00 L 490.00 255.00 L 666.00 742.00 L 555.42 742.00 L 522.17 650.00 L 329.83 650.00 L 296.58 742.00 L 186.00 742.00 Z M 426.00 383.90 L 492.53 568.00 L 359.47 568.00 Z" fillRule="evenodd" fill="#1B1815" />
+        <polygon points="560.00,255.00 668.00,255.00 844.00,742.00 736.00,742.00" fill="#D97757" />
       </svg>
     </div>
   );

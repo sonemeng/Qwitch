@@ -105,7 +105,7 @@ describe("SettingsView", () => {
     // 插件中心默认停在「插件列表」分栏：已注册适配器不再是独立区块
     // （它的条目就是插件列表里的出口插件，单列一遍等于同一工具出现两次）。
     await openTab(/插件中心/, "双端插件中心（出口订阅 + 入口 Agent）");
-    await openTab(/关于与更新/, "关于 Qwitch");
+    await openTab(/关于与更新/, "关于 AI Nexus");
   });
 
   it("moves focus with arrow keys and keeps a single tab stop", async () => {
@@ -240,25 +240,25 @@ describe("SettingsView", () => {
       { trustedAdapters: ["ext_ok"], trustedAdapterHashes: { ext_ok: "h1" } },
       true
     );
-    expect(showToast).toHaveBeenCalledWith("插件信任设置已保存，重启 Qwitch 后生效", "success");
+    expect(showToast).toHaveBeenCalledWith("插件信任设置已保存，重启 AI Nexus 后生效", "success");
   });
 
   it("shows launchAtLoginWarning only when launchAtLogin is enabled", () => {
     settings = {
       ...settings,
       launchAtLogin: true,
-      launchAtLoginWarning: "macOS 系统设置已禁用 Qwitch 的登录项",
+      launchAtLoginWarning: "macOS 系统设置已禁用 AI Nexus 的登录项",
     };
     renderView();
-    expect(screen.getByText("macOS 系统设置已禁用 Qwitch 的登录项")).toBeTruthy();
+    expect(screen.getByText("macOS 系统设置已禁用 AI Nexus 的登录项")).toBeTruthy();
 
     cleanup();
     settings = {
       ...settings,
       launchAtLogin: false,
-      launchAtLoginWarning: "macOS 系统设置已禁用 Qwitch 的登录项",
+      launchAtLoginWarning: "macOS 系统设置已禁用 AI Nexus 的登录项",
     };
     renderView();
-    expect(screen.queryByText("macOS 系统设置已禁用 Qwitch 的登录项")).toBeNull();
+    expect(screen.queryByText("macOS 系统设置已禁用 AI Nexus 的登录项")).toBeNull();
   });
 });

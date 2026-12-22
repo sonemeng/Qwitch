@@ -218,28 +218,28 @@ pub struct TrayStrings {
 pub fn tray_strings(locale: ResolvedLocale) -> TrayStrings {
     match locale {
         ResolvedLocale::ZhCn => TrayStrings {
-            show_main: "打开 Qwitch 主面板",
+            show_main: "打开 AI Nexus 主面板",
             open_agents: "Agent 接入与调度",
             toggle_capsule: "显示 / 隐藏悬浮胶囊",
             toggle_gateway: "启动 / 停止本地网关",
-            quit: "退出 Qwitch",
-            tooltip: "Qwitch - AI 多账号与 Agent 网关",
+            quit: "退出 AI Nexus",
+            tooltip: "AI Nexus - AI 多账号与 Agent 网关",
         },
         ResolvedLocale::ZhTw => TrayStrings {
-            show_main: "開啟 Qwitch 主面板",
+            show_main: "開啟 AI Nexus 主面板",
             open_agents: "Agent 接入與排程",
             toggle_capsule: "顯示 / 隱藏懸浮膠囊",
             toggle_gateway: "啟動 / 停止本機閘道",
-            quit: "結束 Qwitch",
-            tooltip: "Qwitch - AI 多帳號與 Agent 閘道",
+            quit: "結束 AI Nexus",
+            tooltip: "AI Nexus - AI 多帳號與 Agent 閘道",
         },
         ResolvedLocale::En => TrayStrings {
-            show_main: "Open Qwitch",
+            show_main: "Open AI Nexus",
             open_agents: "Agent Integrations",
             toggle_capsule: "Show / Hide Floating Capsule",
             toggle_gateway: "Start / Stop Local Gateway",
-            quit: "Quit Qwitch",
-            tooltip: "Qwitch - AI Accounts & Agent Gateway",
+            quit: "Quit AI Nexus",
+            tooltip: "AI Nexus - AI Accounts & Agent Gateway",
         },
     }
 }
@@ -258,7 +258,7 @@ pub fn cockpit_low_quota_notification(
         .unwrap_or_default();
     match locale {
         ResolvedLocale::ZhCn => {
-            let title = "Qwitch 低额度提醒".to_string();
+            let title = "AI Nexus 低额度提醒".to_string();
             let rec = recommended_label
                 .map(|r| format!("；可一键切到同模型备用出口 {r}"))
                 .unwrap_or_default();
@@ -268,7 +268,7 @@ pub fn cockpit_low_quota_notification(
             )
         }
         ResolvedLocale::ZhTw => {
-            let title = "Qwitch 低額度提醒".to_string();
+            let title = "AI Nexus 低額度提醒".to_string();
             let rec = recommended_label
                 .map(|r| format!("；可一鍵切到同模型備用出口 {r}"))
                 .unwrap_or_default();
@@ -278,7 +278,7 @@ pub fn cockpit_low_quota_notification(
             )
         }
         ResolvedLocale::En => {
-            let title = "Qwitch Low Quota Alert".to_string();
+            let title = "AI Nexus Low Quota Alert".to_string();
             let rec = recommended_label
                 .map(|r| format!("; switch to backup {r} (same model)"))
                 .unwrap_or_default();
@@ -299,7 +299,7 @@ pub fn cockpit_recovery_notification(
 ) -> (String, String) {
     match locale {
         ResolvedLocale::ZhCn => {
-            let title = "Qwitch 原账号已恢复".to_string();
+            let title = "AI Nexus 原账号已恢复".to_string();
             let body = if reason == "window_elapsed" {
                 format!("{previous_label}（{model_id}）配额窗口已过重置时间，可刷新并切回")
             } else {
@@ -308,7 +308,7 @@ pub fn cockpit_recovery_notification(
             (title, body)
         }
         ResolvedLocale::ZhTw => {
-            let title = "Qwitch 原帳號已恢復".to_string();
+            let title = "AI Nexus 原帳號已恢復".to_string();
             let body = if reason == "window_elapsed" {
                 format!("{previous_label}（{model_id}）配額視窗已過重設時間，可重新整理並切回")
             } else {
@@ -317,7 +317,7 @@ pub fn cockpit_recovery_notification(
             (title, body)
         }
         ResolvedLocale::En => {
-            let title = "Qwitch Account Recovered".to_string();
+            let title = "AI Nexus Account Recovered".to_string();
             let body = if reason == "window_elapsed" {
                 format!(
                     "{previous_label} ({model_id}) reset window elapsed; refresh and switch back"
@@ -343,7 +343,7 @@ pub fn cockpit_error_notification(
                 .map(|r| format!("；建议切到备用出口 {r}"))
                 .unwrap_or_default();
             (
-                "Qwitch 上游连续异常".to_string(),
+                "AI Nexus 上游连续异常".to_string(),
                 format!("{account_label} 已连续失败 {failure_count} 次{rec}"),
             )
         }
@@ -352,7 +352,7 @@ pub fn cockpit_error_notification(
                 .map(|r| format!("；建議切到備用出口 {r}"))
                 .unwrap_or_default();
             (
-                "Qwitch 上游連續異常".to_string(),
+                "AI Nexus 上游連續異常".to_string(),
                 format!("{account_label} 已連續失敗 {failure_count} 次{rec}"),
             )
         }
@@ -361,7 +361,7 @@ pub fn cockpit_error_notification(
                 .map(|r| format!("; consider switching to {r}"))
                 .unwrap_or_default();
             (
-                "Qwitch Upstream Failures".to_string(),
+                "AI Nexus Upstream Failures".to_string(),
                 format!("{account_label} failed {failure_count} times in a row{rec}"),
             )
         }
@@ -388,13 +388,13 @@ pub fn plugin_trust_dialog(
                 format!(
                     "插件：{display}\nID：{adapter_id}\n入口：{entry_summary}\n内容校验：{hash_preview}…\n\n\
                      检测到该插件的内容哈希已发生变更（或尚未固定校验哈希）。\
-                     重新信任后，系统将固定新的内容哈希，并在随 Qwitch 启动时允许其读取本机客户端凭据与当前用户目录下的文件。\n\n\
+                     重新信任后，系统将固定新的内容哈希，并在随 AI Nexus 启动时允许其读取本机客户端凭据与当前用户目录下的文件。\n\n\
                      仅在你确认该变更是安全升级或来源可信时继续。"
                 )
             } else {
                 format!(
                     "插件：{display}\nID：{adapter_id}\n入口：{entry_summary}\n内容校验：{hash_preview}…\n\n\
-                     信任后，该插件将随 Qwitch 启动并被授予访问本机客户端凭据的能力，\
+                     信任后，该插件将随 AI Nexus 启动并被授予访问本机客户端凭据的能力，\
                      可读取当前用户目录下的文件。\n\n\
                      仅在你确认该插件来源可信时继续。"
                 )
@@ -411,13 +411,13 @@ pub fn plugin_trust_dialog(
                 format!(
                     "外掛：{display}\nID：{adapter_id}\n入口：{entry_summary}\n內容校驗：{hash_preview}…\n\n\
                      偵測到此外掛的內容雜湊已變更（或尚未固定校驗雜湊）。\
-                     重新信任後，系統將固定新的內容雜湊，並在 Qwitch 啟動時允許其讀取本機客戶端憑證與目前使用者目錄下的檔案。\n\n\
+                     重新信任後，系統將固定新的內容雜湊，並在 AI Nexus 啟動時允許其讀取本機客戶端憑證與目前使用者目錄下的檔案。\n\n\
                      僅在你確認此變更為安全升級或來源可信時繼續。"
                 )
             } else {
                 format!(
                     "外掛：{display}\nID：{adapter_id}\n入口：{entry_summary}\n內容校驗：{hash_preview}…\n\n\
-                     信任後，此外掛將隨 Qwitch 啟動並被授予存取本機客戶端憑證的能力，\
+                     信任後，此外掛將隨 AI Nexus 啟動並被授予存取本機客戶端憑證的能力，\
                      可讀取目前使用者目錄下的檔案。\n\n\
                      僅在你確認此外掛來源可信時繼續。"
                 )
@@ -434,13 +434,13 @@ pub fn plugin_trust_dialog(
                 format!(
                     "Plugin: {display}\nID: {adapter_id}\nEntry: {entry_summary}\nContent hash: {hash_preview}…\n\n\
                      The content hash of this plugin has changed (or was not pinned yet). \
-                     Re-trusting pins the new hash and allows the plugin to read local client credentials and files under your home directory when Qwitch starts.\n\n\
+                     Re-trusting pins the new hash and allows the plugin to read local client credentials and files under your home directory when AI Nexus starts.\n\n\
                      Continue only if you trust this change (for example, a verified upgrade)."
                 )
             } else {
                 format!(
                     "Plugin: {display}\nID: {adapter_id}\nEntry: {entry_summary}\nContent hash: {hash_preview}…\n\n\
-                     After trusting, this plugin will start with Qwitch and be granted access to local client credentials \
+                     After trusting, this plugin will start with AI Nexus and be granted access to local client credentials \
                      and files under your home directory.\n\n\
                      Continue only if you trust the source of this plugin."
                 )
@@ -470,7 +470,7 @@ pub fn client_path_trust_dialog(
             "确认信任自定义客户端路径".to_string(),
             format!(
                 "客户端：{display}\n路径：{canonical_path}\n文件校验：{hash_preview}…\n\n\
-                 该路径不在默认安装位置内。确认后，Qwitch 将在冷切、重启客户端时启动该文件。\n\n\
+                 该路径不在默认安装位置内。确认后，AI Nexus 将在冷切、重启客户端时启动该文件。\n\n\
                  仅在你确认该文件来源可信、且所在目录未被他人可写时继续。"
             ),
         ),
@@ -478,7 +478,7 @@ pub fn client_path_trust_dialog(
             "確認信任自訂用戶端路徑".to_string(),
             format!(
                 "用戶端：{display}\n路徑：{canonical_path}\n檔案校驗：{hash_preview}…\n\n\
-                 此路徑不在預設安裝位置內。確認後，Qwitch 將在冷切、重新啟動用戶端時啟動該檔案。\n\n\
+                 此路徑不在預設安裝位置內。確認後，AI Nexus 將在冷切、重新啟動用戶端時啟動該檔案。\n\n\
                  僅在你確認該檔案來源可信、且所在目錄未被他人可寫時繼續。"
             ),
         ),
@@ -486,7 +486,7 @@ pub fn client_path_trust_dialog(
             "Trust custom client path".to_string(),
             format!(
                 "Client: {display}\nPath: {canonical_path}\nFile checksum: {hash_preview}…\n\n\
-                 This path is outside the default install locations. After you confirm, Qwitch will launch this file when switching or restarting the client.\n\n\
+                 This path is outside the default install locations. After you confirm, AI Nexus will launch this file when switching or restarting the client.\n\n\
                  Continue only if you trust this file and the directory is not writable by other users."
             ),
         ),
@@ -543,7 +543,7 @@ pub fn plugin_install_dialog(
                 "确认安装外部插件"
             };
             let override_notice = if overrides_builtin {
-                "\n⚠️ 注意：该插件 ID 与 Qwitch 内置默认插件相同，安装后将覆盖官方内置实现（卸载后可恢复）。\n"
+                "\n⚠️ 注意：该插件 ID 与 AI Nexus 内置默认插件相同，安装后将覆盖官方内置实现（卸载后可恢复）。\n"
             } else {
                 ""
             };
@@ -559,7 +559,7 @@ pub fn plugin_install_dialog(
                 "確認安裝外部外掛"
             };
             let override_notice = if overrides_builtin {
-                "\n⚠️ 注意：此外掛 ID 與 Qwitch 內建預設外掛相同，安裝後將覆蓋官方內建實作（解除安裝後可恢復）。\n"
+                "\n⚠️ 注意：此外掛 ID 與 AI Nexus 內建預設外掛相同，安裝後將覆蓋官方內建實作（解除安裝後可恢復）。\n"
             } else {
                 ""
             };
@@ -575,7 +575,7 @@ pub fn plugin_install_dialog(
                 "Install external plugin"
             };
             let override_notice = if overrides_builtin {
-                "\nWarning: This plugin ID matches a built-in Qwitch plugin and will override it until uninstalled.\n"
+                "\nWarning: This plugin ID matches a built-in AI Nexus plugin and will override it until uninstalled.\n"
             } else {
                 ""
             };
@@ -614,21 +614,21 @@ pub fn file_dialog_filter_trae_export(locale: ResolvedLocale) -> &'static str {
 pub fn startup_security_warning_dialog(locale: ResolvedLocale, detail: &str) -> (String, String) {
     match locale {
         ResolvedLocale::ZhCn => (
-            "Qwitch 安全升级未完全生效".to_string(),
+            "AI Nexus 安全升级未完全生效".to_string(),
             format!(
                 "以下安全升级未能完成，应用仍可正常使用，但对应防护处于降级状态：\n\n{detail}"
             ),
         ),
         ResolvedLocale::ZhTw => (
-            "Qwitch 安全升級未完全生效".to_string(),
+            "AI Nexus 安全升級未完全生效".to_string(),
             format!(
                 "以下安全升級未能完成，應用程式仍可正常使用，但對應防護處於降級狀態：\n\n{detail}"
             ),
         ),
         ResolvedLocale::En => (
-            "Qwitch security upgrade incomplete".to_string(),
+            "AI Nexus security upgrade incomplete".to_string(),
             format!(
-                "The following security upgrade could not be completed. Qwitch can still run, but the corresponding protection is degraded:\n\n{detail}"
+                "The following security upgrade could not be completed. AI Nexus can still run, but the corresponding protection is degraded:\n\n{detail}"
             ),
         ),
     }
@@ -637,37 +637,37 @@ pub fn startup_security_warning_dialog(locale: ResolvedLocale, detail: &str) -> 
 pub fn startup_fatal_dialog(locale: ResolvedLocale, err: &str, is_macos: bool) -> (String, String) {
     match (locale, is_macos) {
         (ResolvedLocale::ZhCn, true) => (
-            "Qwitch 启动失败".to_string(),
+            "AI Nexus 启动失败".to_string(),
             format!(
-                "{err}\n\n若你在覆盖升级 Qwitch.app 后看到过 macOS 钥匙串授权弹窗（例如 dev.qwitch.app），请重新打开 Qwitch 并点击「始终允许」；若误点了拒绝，也可在系统「钥匙串访问」中授权 Qwitch 或恢复 master.key 备份。数据目录中的密钥文件与数据库均已被保留。"
+                "{err}\n\n若你在覆盖升级 AI Nexus.app 后看到过 macOS 钥匙串授权弹窗（例如 dev.qwitch.app），请重新打开 AI Nexus 并点击「始终允许」；若误点了拒绝，也可在系统「钥匙串访问」中授权 AI Nexus 或恢复 master.key 备份。数据目录中的密钥文件与数据库均已被保留。"
             ),
         ),
         (ResolvedLocale::ZhCn, false) => (
-            "Qwitch 启动失败".to_string(),
+            "AI Nexus 启动失败".to_string(),
             format!(
                 "{err}\n\n若为密钥相关错误，请恢复正确的系统钥匙串条目或 master.key 备份后重试；数据目录中的密钥文件与数据库均已被保留。"
             ),
         ),
         (ResolvedLocale::ZhTw, true) => (
-            "Qwitch 啟動失敗".to_string(),
+            "AI Nexus 啟動失敗".to_string(),
             format!(
-                "{err}\n\n若你在覆蓋升級 Qwitch.app 後看過 macOS 鑰匙圈授權彈窗（例如 dev.qwitch.app），請重新開啟 Qwitch 並點擊「永遠允許」；若誤點拒絕，也可在系統「鑰匙圈存取」中授權 Qwitch 或還原 master.key 備份。資料目錄中的金鑰檔案與資料庫均已保留。"
+                "{err}\n\n若你在覆蓋升級 AI Nexus.app 後看過 macOS 鑰匙圈授權彈窗（例如 dev.qwitch.app），請重新開啟 AI Nexus 並點擊「永遠允許」；若誤點拒絕，也可在系統「鑰匙圈存取」中授權 AI Nexus 或還原 master.key 備份。資料目錄中的金鑰檔案與資料庫均已保留。"
             ),
         ),
         (ResolvedLocale::ZhTw, false) => (
-            "Qwitch 啟動失敗".to_string(),
+            "AI Nexus 啟動失敗".to_string(),
             format!(
                 "{err}\n\n若為金鑰相關錯誤，請還原正確的系統憑證項目或 master.key 備份後重試；資料目錄中的金鑰檔案與資料庫均已保留。"
             ),
         ),
         (ResolvedLocale::En, true) => (
-            "Qwitch failed to start".to_string(),
+            "AI Nexus failed to start".to_string(),
             format!(
-                "{err}\n\nIf you saw a macOS Keychain prompt after upgrading Qwitch.app (e.g. dev.qwitch.app), reopen Qwitch and choose \"Always Allow\"; if you clicked Deny, authorize Qwitch in Keychain Access or restore your master.key backup. Your key files and database in the data directory have been preserved."
+                "{err}\n\nIf you saw a macOS Keychain prompt after upgrading AI Nexus.app (e.g. dev.qwitch.app), reopen AI Nexus and choose \"Always Allow\"; if you clicked Deny, authorize AI Nexus in Keychain Access or restore your master.key backup. Your key files and database in the data directory have been preserved."
             ),
         ),
         (ResolvedLocale::En, false) => (
-            "Qwitch failed to start".to_string(),
+            "AI Nexus failed to start".to_string(),
             format!(
                 "{err}\n\nIf this is a key-related error, restore the system credential entry or master.key backup and retry. Your key files and database in the data directory have been preserved."
             ),
@@ -685,8 +685,8 @@ pub fn localize_launch_at_login_warning(
     }
     let translated = if raw.contains("开发模式运行") {
         match locale {
-            ResolvedLocale::ZhTw => "目前為開發模式執行，開機自動啟動僅對打包後的 Qwitch.app 生效。",
-            ResolvedLocale::En => "Running in development mode; launch at login only applies to the packaged Qwitch.app.",
+            ResolvedLocale::ZhTw => "目前為開發模式執行，開機自動啟動僅對打包後的 AI Nexus.app 生效。",
+            ResolvedLocale::En => "Running in development mode; launch at login only applies to the packaged AI Nexus.app.",
             ResolvedLocale::ZhCn => unreachable!(),
         }
     } else if raw.contains("LaunchAgents") {
@@ -697,8 +697,8 @@ pub fn localize_launch_at_login_warning(
         }
     } else if raw.contains("登录项与扩展") {
         match locale {
-            ResolvedLocale::ZhTw => "macOS 系統設定已停用 Qwitch 的登入項目，請前往「系統設定 → 一般 → 登入項目與延伸功能」重新允許，或關閉後再開啟此開關。",
-            ResolvedLocale::En => "Qwitch's login item is disabled in macOS System Settings. Re-enable it in System Settings → General → Login Items & Extensions, or toggle this switch.",
+            ResolvedLocale::ZhTw => "macOS 系統設定已停用 AI Nexus 的登入項目，請前往「系統設定 → 一般 → 登入項目與延伸功能」重新允許，或關閉後再開啟此開關。",
+            ResolvedLocale::En => "AI Nexus's login item is disabled in macOS System Settings. Re-enable it in System Settings → General → Login Items & Extensions, or toggle this switch.",
             ResolvedLocale::ZhCn => unreachable!(),
         }
     } else if raw.contains("当前应用路径不一致") {
@@ -799,9 +799,9 @@ fn migration_warning_line(locale: ResolvedLocale, warning: &MigrationWarning) ->
 
 pub fn oauth_window_title(locale: ResolvedLocale, tool_name: &str) -> String {
     match locale {
-        ResolvedLocale::ZhCn => format!("Qwitch 内置授权登录 - {tool_name}"),
-        ResolvedLocale::ZhTw => format!("Qwitch 內建授權登入 - {tool_name}"),
-        ResolvedLocale::En => format!("Qwitch OAuth Sign-In - {tool_name}"),
+        ResolvedLocale::ZhCn => format!("AI Nexus 内置授权登录 - {tool_name}"),
+        ResolvedLocale::ZhTw => format!("AI Nexus 內建授權登入 - {tool_name}"),
+        ResolvedLocale::En => format!("AI Nexus OAuth Sign-In - {tool_name}"),
     }
 }
 
@@ -811,9 +811,9 @@ pub fn oauth_copilot_window_title(
     user_code: &str,
 ) -> String {
     match locale {
-        ResolvedLocale::ZhCn => format!("Qwitch 内置授权登录 - {tool_name}（设备码: {user_code}）"),
-        ResolvedLocale::ZhTw => format!("Qwitch 內建授權登入 - {tool_name}（裝置碼: {user_code}）"),
-        ResolvedLocale::En => format!("Qwitch OAuth Sign-In - {tool_name} (Code: {user_code})"),
+        ResolvedLocale::ZhCn => format!("AI Nexus 内置授权登录 - {tool_name}（设备码: {user_code}）"),
+        ResolvedLocale::ZhTw => format!("AI Nexus 內建授權登入 - {tool_name}（裝置碼: {user_code}）"),
+        ResolvedLocale::En => format!("AI Nexus OAuth Sign-In - {tool_name} (Code: {user_code})"),
     }
 }
 
@@ -1045,7 +1045,7 @@ mod tests {
             assert!(!f_title.is_empty() && f_desc.contains("boom"));
             assert!(localize_launch_at_login_warning(
                 locale,
-                Some("当前为开发模式运行，开机自启仅对打包后的 Qwitch.app 生效。".into())
+                Some("当前为开发模式运行，开机自启仅对打包后的 AI Nexus.app 生效。".into())
             )
             .is_some());
         }

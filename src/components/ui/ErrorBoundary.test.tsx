@@ -25,7 +25,7 @@ describe("ErrorBoundary", () => {
         <Boom />
       </ErrorBoundary>
     );
-    expect(screen.getByText("Qwitch 界面遇到异常")).toBeTruthy();
+    expect(screen.getByText("AI Nexus 界面遇到异常")).toBeTruthy();
     expect(screen.getByText(/boom-边框异常/)).toBeTruthy();
     expect(screen.getByText("重新加载")).toBeTruthy();
     errSpy.mockRestore();

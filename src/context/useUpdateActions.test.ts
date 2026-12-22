@@ -70,7 +70,7 @@ describe("useUpdateActions", () => {
       checksumsUrl: "https://github.com/x/SHA256SUMS.txt",
     });
     expect(showToast).toHaveBeenCalledWith(
-      "安装程序已启动，Qwitch 即将退出以完成更新",
+      "安装程序已启动，AI Nexus 即将退出以完成更新",
       "success"
     );
   });

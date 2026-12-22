@@ -37,7 +37,7 @@ import { BatchClaimBanner } from "../components/BatchClaimBanner";
 import { ColdSwitchModal } from "../components/ColdSwitchModal";
 import { AccountStatusBadge, ClaimStatusBadge } from "../components/StatusBadge";
 import { toQuotaView } from "../components/ledger/ledgerModel";
-import { QwitchLogo, ToolBrandIcon } from "../components/ToolBrandIcon";
+import { NexusLogo, ToolBrandIcon } from "../components/ToolBrandIcon";
 import { AgentBrandIcon } from "../components/AgentBrandIcon";
 import { SelectMenu } from "../components/ui/SelectMenu";
 import { useSlidingIndicator } from "../components/ui/useSlidingIndicator";
@@ -433,10 +433,10 @@ export function TrayPopover({
       <header className="shrink-0 border-b border-zinc-200/70 bg-[var(--surface-card)] px-3.5 py-2.5 dark:border-white/[0.07] dark:bg-[var(--surface-sidebar)]">
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
-            <QwitchLogo size="sm" />
+            <NexusLogo size="sm" />
             <div className="min-w-0">
               <div className="text-xs leading-tight font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
-                Qwitch
+                AI Nexus
               </div>
               <div className="truncate text-label-xs leading-tight text-zinc-600 dark:text-zinc-400">
                 {headerSubtitle}
@@ -995,7 +995,7 @@ export function TrayPopover({
           </div>
         ) : accounts.length === 0 ? (
           <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-200 bg-white px-4 py-10 text-center dark:border-zinc-800 dark:bg-zinc-900">
-            <QwitchLogo size="md" />
+            <NexusLogo size="md" />
             <div className="mt-3 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
               {t("tray.emptyTitle")}
             </div>

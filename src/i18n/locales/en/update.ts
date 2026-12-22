@@ -26,14 +26,14 @@ export const updateMessages = {
   "update.noMatchedAsset": "No direct installer matched for this platform. Click 'View Release' to download manually.",
   "update.viewRelease": "View Release",
   "update.macStep1": "Download the DMG matching your chip (aarch64 for Apple Silicon, x64 for Intel).",
-  "update.macStep2": "Quit Qwitch, open the DMG, and drag Qwitch into Applications to replace.",
+  "update.macStep2": "Quit AI Nexus, open the DMG, and drag AI Nexus into Applications to replace.",
   "update.macStep3Prefix": "If blocked on first launch, run",
   "update.macStep3Suffix": ", or allow it in Privacy & Security.",
   "update.upToDateBox": "You're running the latest version.",
 
   // ---- Audit Fix: Remaining Dynamic Copy ----
   "update.currentPlatform": "Current platform",
-  "update.hint.windowsInstaller": "Downloads and launches the official installer, then quits Qwitch to overwrite. If SmartScreen appears, choose More info → Run anyway.",
-  "update.hint.macosDmg": "This macOS build is not notarized for auto-replacement. Download the matching DMG, quit Qwitch, drag the app to /Applications, then run xattr -cr /Applications/Qwitch.app.",
+  "update.hint.windowsInstaller": "Downloads and launches the official installer, then quits AI Nexus to overwrite. If SmartScreen appears, choose More info → Run anyway.",
+  "update.hint.macosDmg": "This macOS build is not notarized for auto-replacement. Download the matching DMG, quit AI Nexus, drag the app to /Applications, then run xattr -cr /Applications/AI Nexus.app.",
   "update.hint.manual": "Please download the installer for your platform from the Release page.",
 } as const;

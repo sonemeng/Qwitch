@@ -42,7 +42,7 @@ pub async fn pick_backup_save_path(app: AppHandle) -> Option<String> {
         let app_c = app.clone();
         let spawn = app.run_on_main_thread(move || {
             let mut dialog = rfd::FileDialog::new()
-                .add_filter("Qwitch Backup", &["qwitch-backup"])
+                .add_filter("AI Nexus Backup", &["qwitch-backup"])
                 .set_file_name(&default_name);
             if let Some(win) = app_c.get_webview_window("main") {
                 dialog = dialog.set_parent(&win);
@@ -62,7 +62,7 @@ pub async fn pick_backup_save_path(app: AppHandle) -> Option<String> {
         let _ = app;
         tokio::task::spawn_blocking(move || {
             rfd::FileDialog::new()
-                .add_filter("Qwitch Backup", &["qwitch-backup"])
+                .add_filter("AI Nexus Backup", &["qwitch-backup"])
                 .set_file_name(&default_name)
                 .save_file()
                 .map(|p| ensure_backup_extension(&p.to_string_lossy()))

@@ -97,5 +97,5 @@ export const usageMessages = {
   "usage.loadFailedTitle": "用量数据加载失败",
   "usage.rowCount": "共 {count} 条",
   "usage.runtimeUnavailableTitle": "当前环境无法读取网关用量",
-  "usage.runtimeUnavailableDesc": "用量数据由桌面端网关采集，请在 Qwitch 桌面应用中使用此面板。",
+  "usage.runtimeUnavailableDesc": "用量数据由桌面端网关采集，请在 AI Nexus 桌面应用中使用此面板。",
 } as const;

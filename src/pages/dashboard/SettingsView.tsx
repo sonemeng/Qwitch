@@ -57,7 +57,7 @@ import { useQwitch, useToastActions } from "../../context/QwitchContext";
 import { UpdateCard } from "../../components/UpdateCard";
 import { ConfirmDialog } from "../../components/ui/ConfirmDialog";
 import { usePoolPrototype } from "../../context/usePoolPrototypeStore";
-import { QwitchLogo, ToolBrandIcon } from "../../components/ToolBrandIcon";
+import { NexusLogo, ToolBrandIcon } from "../../components/ToolBrandIcon";
 import { resolveRunningState } from "../../domain/clientStatus";
 import { usePluginCatalog } from "../../domain/pluginCatalog";
 import { getToolBrandMeta, getVisibleTools } from "../../domain/toolRegistry";
@@ -1789,7 +1789,7 @@ export function SettingsView({
                 <div className="qwt-dot-grid flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200/70 px-5 py-4 dark:border-white/[0.06]">
                   <div className="flex min-w-0 items-center gap-3">
                     <span className="qwt-cut-tr inline-flex shrink-0">
-                      <QwitchLogo size="md" />
+                      <NexusLogo size="md" />
                     </span>
                     <div className="min-w-0">
                       <div className="section-title">{t("settings.about.title")}</div>

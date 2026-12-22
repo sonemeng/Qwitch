@@ -1,29 +1,30 @@
-# Qwitch 品牌定位与命名规范
+# AI Nexus 品牌定位与命名规范
 
 ## 品牌名称
 
-- **唯一主品牌：Qwitch**（**Q**uota + S**witch**，读音 `/kwɪtʃ/`）
+- **唯一主品牌：AI Nexus**（AI + Nexus；本仓库是基于上游 Qwitch（MIT）二次开发的个人 fork）
 - **中文产品描述：本地 AI 工具账号与额度工作台**
-- **英文产品描述：Local-first AI account & quota manager**
+- **英文产品描述：Local-first AI account & quota gateway**
 
-名称 **Qwitch** 融合 **Quota（额度）** 与 **Switch（切换）**，同时谐音 *Quick Switch*。为保持现代开发者工具的简洁质感，项目在中英文语境下均统一使用 **Qwitch** 作为唯一主名，不额外强设中文音译或别名。
+名称 **AI Nexus** 取「AI 账号连接中枢（Nexus）」之意：把多平台账号、额度、签到与本地多协议网关汇聚到一个入口。
 
 ### 名称使用规范
 
-- 中文界面与中文文档直接写作 **Qwitch**；首次需要解释定位时，可搭配「Qwitch · 本地 AI 工具账号与额度工作台」。
-- 英文界面与英文文档统一写作 **Qwitch**。
+- 中文界面与中文文档直接写作 **AI Nexus**；首次需要解释定位时，可搭配「AI Nexus · 本地 AI 工具账号与额度工作台」。
+- 英文界面与英文文档统一写作 **AI Nexus**。
 - 避免使用「快切」「助手」「神器」等冗余后缀。
 
-> 注：工程配置、数据目录（`qwitch`）、数据库（`qwitch.db`）、Tauri 标识符（`dev.qwitch.app`）与 IPC 事件前缀（`qwitch://`）已统一迁移至 Qwitch，并在启动时自动兼容迁移旧版 `quiver` 数据目录与钥匙串主密钥。
+> 注：品牌显示名改为 AI Nexus 后，为兼容已有安装与账号数据，工程包名 / 数据目录（`qwitch`）、数据库（`qwitch.db`）、Tauri 标识符（`dev.qwitch.app`）、IPC 事件前缀（`qwitch://`）与 Agent 配置写入标记（`qwitch:*`）保持不变。
 
 ## 品牌气质
 
-**Qwitch** 应传达：**克制、精准、本地可控（Local-First）、安全可信**。它是一个专注多账号会话收纳、额度水位监控与桌面端一键冷切换的工程化工作台。
+**AI Nexus** 应传达：**克制、精准、本地可控（Local-First）、安全可信**。它是一个专注多账号会话收纳、额度水位监控与桌面端一键冷切换的工程化工作台。
 
 ## 图标设计状态
 
-- **主视觉规范（Mirror-Shift Q）**：采用「双瓣错位互锁」纯平几何图腾——冷瓷白浅色底座（`#FFFFFF → #EDF1F5`）、左上深炭黑 180° 主弧（`#1E242E → #0F1319`）与右下 45° 错位互锁的翡翠绿尖角半体（`#10B981 → #059669`），在单一极简轮廓中统一表达 **Q**、**Switch（错位切换）** 与 **双端网关互锁**。
+- **主视觉规范（Paper & Clay / Big-A Slash）**：暖米白纸感圆角底座（`#FAF9F5 → #F0EBE2`），墨黑（`#1B1815`）超大字重 A 配右侧同斜率赭橙（`#D97757`）平行斜杠 I，字形向右展开、重心偏右；无渐变字、无星芒、无霓虹光效，直接突出 **AI**。参考暖纸底 + 粗体斜杠字标的编辑设计气质，但以双色 A + I 作为独立识别。
 - **多端同源资产**：
-  - `docs/assets/qwitch-icon.svg` / `qwitch-icon.png`：macOS HIG 安全区版（`864×864 / 1024×1024`），用于 Dock、README 及全平台打包源；
-  - `public/icons/qwitch.svg` 与 `src/components/ToolBrandIcon.tsx`（`QwitchLogo`）：满幅矢量版，用于浏览器 Favicon、侧栏与托盘顶部；
-  - `docs/assets/qwitch-tray-template.svg` / `src-tauri/icons/tray-template.png`：与主标同源的 `16×16–24×24` 单色自适应菜单栏模板图标。
+  - `docs/assets/qwitch-icon.svg` / `qwitch-icon.png`：macOS HIG 安全区版（`864×864 @ 1024×1024`），用于 Dock、README 与全平台打包源（文件名沿用历史路径，内容已更新为 AI Nexus）；
+  - `public/icons/nexus.svg` 与 `src/components/ToolBrandIcon.tsx`（`NexusLogo`）：满幅矢量版，用于浏览器 Favicon、侧栏与托盘顶部；
+  - `docs/assets/qwitch-tray-template.svg` / `src-tauri/icons/tray-template.png`：同源 `16×16–24×24` 单色菜单栏/托盘模板图标；
+  - `src-tauri/icons/` 下的 PNG / ICO / ICNS / Windows Square & Store 图标均由同一 1024 主源生成。

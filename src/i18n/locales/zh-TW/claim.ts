@@ -1,12 +1,12 @@
 // claim 域文案（key 前缀 "claim."）。
 export const claimMessages = {
   "claim.manual.title": "在豆包用戶端完成簽到",
-  "claim.manual.desc": "開啟用戶端並切到該帳號後，在左下角的簽到彈窗點「簽到」即可，Qwitch 會自動核實結果。",
+  "claim.manual.desc": "開啟用戶端並切到該帳號後，在左下角的簽到彈窗點「簽到」即可，AI Nexus 會自動核實結果。",
   "claim.manual.needsDesktop": "「{label}」需要桌面端目前登入的正是該帳號才能簽到。點「開啟用戶端」會自動切換並啟動，然後在簽到彈窗點「簽到」。",
   "claim.manual.whereHint": "沒看到簽到彈窗？點左上角頭像 → 側邊欄「免費用豆包」→ 簽到。",
   "claim.manual.step1": "開啟用戶端並切換到該帳號",
   "claim.manual.step2": "在左下角簽到彈窗點「簽到」",
-  "claim.manual.step3": "Qwitch 會自動核驗結果",
+  "claim.manual.step3": "AI Nexus 會自動核驗結果",
   "claim.manual.open": "開啟用戶端",
   "claim.manual.switching": "正在切換並啟動用戶端…",
   "claim.manual.waitingTitle": "已開啟用戶端，等待簽到",

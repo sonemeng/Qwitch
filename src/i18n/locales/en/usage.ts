@@ -97,5 +97,5 @@ export const usageMessages = {
   "usage.loadFailedTitle": "Failed to load usage data",
   "usage.rowCount": "{count} rows",
   "usage.runtimeUnavailableTitle": "Gateway usage is unavailable here",
-  "usage.runtimeUnavailableDesc": "Usage is collected by the desktop gateway. Open this panel in the Qwitch desktop app.",
+  "usage.runtimeUnavailableDesc": "Usage is collected by the desktop gateway. Open this panel in the AI Nexus desktop app.",
 } as const;

@@ -97,5 +97,5 @@ export const usageMessages = {
   "usage.loadFailedTitle": "用量資料載入失敗",
   "usage.rowCount": "共 {count} 筆",
   "usage.runtimeUnavailableTitle": "目前環境無法讀取閘道用量",
-  "usage.runtimeUnavailableDesc": "用量資料由桌面端閘道採集，請在 Qwitch 桌面應用中使用此面板。",
+  "usage.runtimeUnavailableDesc": "用量資料由桌面端閘道採集，請在 AI Nexus 桌面應用中使用此面板。",
 } as const;

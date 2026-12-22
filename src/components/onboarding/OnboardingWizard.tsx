@@ -41,7 +41,7 @@ import {
 import { localizeBackendError } from "../../i18n/backendErrors";
 import type { PluginItemDto } from "../../types/plugin";
 import { AgentBrandIcon, type AgentIconKind } from "../AgentBrandIcon";
-import { QwitchLogo, ToolBrandIcon } from "../ToolBrandIcon";
+import { NexusLogo, ToolBrandIcon } from "../ToolBrandIcon";
 import { WindowsWindowControls } from "../WindowsWindowControls";
 import { EASE, gsap, MOTION, prefersReducedMotion, useGSAP } from "../ui/gsap";
 import { useRovingTablist } from "../ui/useRovingTablist";
@@ -1048,7 +1048,7 @@ export function OnboardingWizard({
       lead: detectedLead ? (
         <AgentBrandIcon agentId={detectedLead as AgentIconKind} size="xs" />
       ) : (
-        <QwitchLogo size="sm" />
+        <NexusLogo size="sm" />
       ),
       previewKind: "agent",
       previewIds: detectedIds.slice(1, 5),
@@ -1061,7 +1061,7 @@ export function OnboardingWizard({
       id: "all",
       title: t("onboarding.preset.allTitle"),
       subtitle: t("onboarding.preset.allShort"),
-      lead: <QwitchLogo size="sm" />,
+      lead: <NexusLogo size="sm" />,
       previewKind: "tool",
       previewIds: ["codex_sub", "github_copilot", "trae_cn", "qoder_cn"],
     },
@@ -1119,9 +1119,9 @@ export function OnboardingWizard({
           {isTauriRuntime && isMac && (
             <span aria-hidden="true" className="mr-0.5 h-3.5 w-px bg-zinc-200/90 dark:bg-white/[0.1]" />
           )}
-          <QwitchLogo size="sm" />
+          <NexusLogo size="sm" />
           <span className="text-[13px] font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-            Qwitch
+            AI Nexus
           </span>
         </div>
 

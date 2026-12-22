@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="anBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF9F5"/>
+      <stop offset="100%" stop-color="#F0EBE2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="228" ry="228" fill="url(#anBg)"/>
+  <rect x="4" y="4" width="1016" height="1016" rx="224" ry="224" fill="none" stroke="#1B1815" stroke-opacity="0.10" stroke-width="8"/>
+  <path d="M 362.00 255.00 L 490.00 255.00 L 666.00 742.00 L 555.42 742.00 L 522.17 650.00 L 329.83 650.00 L 296.58 742.00 L 186.00 742.00 Z M 426.00 383.90 L 492.53 568.00 L 359.47 568.00 Z" fill-rule="evenodd" fill="#1B1815"/>
+  <polygon points="560.00,255.00 668.00,255.00 844.00,742.00 736.00,742.00" fill="#D97757"/>
+</svg>

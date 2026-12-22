@@ -3436,7 +3436,7 @@ impl PlatformHost for NativePlatformHost {
                     }
                     let _ = std::fs::remove_file(&plist_path);
                     return Err(
-                        "当前为开发模式（非 .app 包），不支持开机自启；请用打包后的 Qwitch.app 开启"
+                        "当前为开发模式（非 .app 包），不支持开机自启；请用打包后的 AI Nexus.app 开启"
                             .to_string(),
                     );
                 }
@@ -3584,7 +3584,7 @@ impl PlatformHost for NativePlatformHost {
             };
             if macos_app_bundle(&exe).is_none() {
                 return Some(
-                    "当前为开发模式运行，开机自启仅对打包后的 Qwitch.app 生效。".to_string(),
+                    "当前为开发模式运行，开机自启仅对打包后的 AI Nexus.app 生效。".to_string(),
                 );
             }
             let plist_path = match macos_launch_agent_plist_path() {

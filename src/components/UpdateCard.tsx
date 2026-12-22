@@ -218,7 +218,7 @@ export function UpdateCard() {
               <li>
                 {t("update.macStep3Prefix")}{" "}
                 <code className="rounded bg-zinc-100 px-1 py-0.5 font-mono dark:bg-zinc-800">
-                  xattr -cr /Applications/Qwitch.app
+                  xattr -cr "/Applications/AI Nexus.app"
                 </code>
                 {t("update.macStep3Suffix")}
               </li>

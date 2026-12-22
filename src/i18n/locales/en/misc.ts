@@ -28,9 +28,9 @@ export const miscMessages = {
   "switch.title": "Switch {brand} Client Account",
   "switch.target": "Target: {label} ({uid})",
   "switch.closeAria": "Close switch dialog",
-  "switch.runningWarn": "{brand} is currently running. To prevent session corruption, Qwitch will close it, write the encrypted session, and relaunch.",
+  "switch.runningWarn": "{brand} is currently running. To prevent session corruption, AI Nexus will close it, write the encrypted session, and relaunch.",
   "switch.runningWarnBold": "Save any unsaved work in your IDE or chats before switching.",
-  "switch.notRunningInfo": "{brand} is not running. Qwitch will write the selected session and launch the client.",
+  "switch.notRunningInfo": "{brand} is not running. AI Nexus will write the selected session and launch the client.",
   "switch.confirmKill": "Close & Switch",
   "switch.confirmLaunch": "Write & Launch",
   "switch.step.closing": "Close client",
@@ -58,7 +58,7 @@ export const miscMessages = {
   "palette.keyCount": "{count} Key",
 
   // ---- Preview Topbar ----
-  "app.previewBanner": "Qwitch Browser Preview (Non-Desktop Runtime)",
+  "app.previewBanner": "AI Nexus Browser Preview (Non-Desktop Runtime)",
   "app.previewGroupAria": "Preview mode switcher",
   "app.previewDashboard": "Main Dashboard",
   "app.previewTray": "System Tray Popover",
@@ -68,7 +68,7 @@ export const miscMessages = {
   // ---- Confirm Dialog / ErrorBoundary / Window Controls ----
   "confirm.defaultConfirm": "Confirm",
   "confirm.closeAria": "Close confirmation dialog",
-  "errorBoundary.title": "Qwitch UI encountered an error",
+  "errorBoundary.title": "AI Nexus UI encountered an error",
   "errorBoundary.retry": "Try Recovering",
   "errorBoundary.reload": "Reload",
   "errorBoundary.copy": "Copy Error Details",
@@ -152,5 +152,5 @@ export const miscMessages = {
   "quota.bucket.available": "Available quota",
   "quota.bucket.fastRequests": "Fast requests",
   "quota.unit.times": "requests",
-  "dev.listenFailed": "[Qwitch] Failed to listen to {event}:",
+  "dev.listenFailed": "[AI Nexus] Failed to listen to {event}:",
 } as const;

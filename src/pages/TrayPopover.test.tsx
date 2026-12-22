@@ -77,9 +77,9 @@ describe("TrayPopover", () => {
     expect(onOpenMain).toHaveBeenCalled();
     fireEvent.click(screen.getByLabelText("切换深色或浅色主题"));
     expect(ctx.toggleTheme).toHaveBeenCalled();
-    fireEvent.click(screen.getByLabelText("退出 Qwitch"));
+    fireEvent.click(screen.getByLabelText("退出 AI Nexus"));
     expect(ctx.quitApp).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByLabelText("确认退出 Qwitch"));
+    fireEvent.click(screen.getByLabelText("确认退出 AI Nexus"));
     expect(ctx.quitApp).toHaveBeenCalled();
   });
 

@@ -28,9 +28,9 @@ export const miscMessages = {
   "switch.title": "切换 {brand} 桌面端账号",
   "switch.target": "目标账号：{label} ({uid})",
   "switch.closeAria": "关闭切换确认窗口",
-  "switch.runningWarn": "检测到本地 {brand} 客户端正在运行。为防止会话文件损坏，Qwitch 将自动关闭当前客户端、写入选中账号的加密会话后重新启动。",
+  "switch.runningWarn": "检测到本地 {brand} 客户端正在运行。为防止会话文件损坏，AI Nexus 将自动关闭当前客户端、写入选中账号的加密会话后重新启动。",
   "switch.runningWarnBold": "切换前请先保存 IDE 或对话中未保存的工作内容。",
-  "switch.notRunningInfo": "当前未检测到 {brand} 在运行。Qwitch 将直接写入选中账号的会话并重新拉起客户端。",
+  "switch.notRunningInfo": "当前未检测到 {brand} 在运行。AI Nexus 将直接写入选中账号的会话并重新拉起客户端。",
   "switch.confirmKill": "确认关闭并切换",
   "switch.confirmLaunch": "确认写入并启动",
   "switch.step.closing": "优雅关闭客户端",
@@ -58,7 +58,7 @@ export const miscMessages = {
   "palette.keyCount": "{count} Key",
 
   // ---- 预览顶栏 ----
-  "app.previewBanner": "Qwitch 浏览器预览模式（非桌面端运行时）",
+  "app.previewBanner": "AI Nexus 浏览器预览模式（非桌面端运行时）",
   "app.previewGroupAria": "预览视图切换",
   "app.previewDashboard": "主窗口 Dashboard",
   "app.previewTray": "系统托盘 Popover",
@@ -68,7 +68,7 @@ export const miscMessages = {
   // ---- 确认弹窗 / 错误边界 / 窗口控制 ----
   "confirm.defaultConfirm": "确认执行",
   "confirm.closeAria": "关闭确认弹窗",
-  "errorBoundary.title": "Qwitch 界面遇到异常",
+  "errorBoundary.title": "AI Nexus 界面遇到异常",
   "errorBoundary.retry": "尝试恢复",
   "errorBoundary.reload": "重新加载",
   "errorBoundary.copy": "复制错误详情",
@@ -152,5 +152,5 @@ export const miscMessages = {
   "quota.bucket.available": "可用额度",
   "quota.bucket.fastRequests": "快速请求额度",
   "quota.unit.times": "次",
-  "dev.listenFailed": "[Qwitch] 监听 {event} 失败：",
+  "dev.listenFailed": "[AI Nexus] 监听 {event} 失败：",
 } as const;

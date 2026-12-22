@@ -9,7 +9,7 @@ export const toastMessages = {
   "toast.updateIncompleteInfo": "Update details incomplete; open Settings to inspect",
   "toast.updateFailed": "Update failed: {err}",
   "toast.updateInstallLabel": "Update to v{version}",
-  "toast.updateInstallStarted": "Installer started. Qwitch will close to finish the update.",
+  "toast.updateInstallStarted": "Installer started. AI Nexus will close to finish the update.",
   "toast.updateDownloadLabel": "Download v{version}",
   "toast.logsRefreshFailed": "{err}",
   "toast.logsLoadMoreFailed": "Failed to load more logs: {err}",

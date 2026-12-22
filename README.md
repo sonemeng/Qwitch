@@ -1,25 +1,25 @@
 <div align="center">
 
-<img src="docs/assets/qwitch-icon.png" alt="Qwitch" width="112" />
+<img src="docs/assets/qwitch-icon.png" alt="AI Nexus" width="112" />
 
-# Qwitch
+# AI Nexus
 
 ### 多个 AI 账号，一个本地入口。
 
 管理 5h/7d 滑动窗口与月度/签到额度、安全切换桌面与 CLI 登录，用常驻悬浮驾驶舱查看瓶颈与实测速度，再通过本地多协议网关与号池把订阅模型和 API Key 接进 Claude Code、Codex、OpenCode、MiniMax Code 等客户端。<br>
 账号、凭据、用量与日志保存在本机加密库，不上传到云端。
 
-<sub>Qwitch is a local-first desktop app for managing multiple AI tool accounts and serving their subscription models and API keys through a local multi-protocol gateway.</sub>
+<sub>AI Nexus is a local-first desktop app for managing multiple AI tool accounts and serving their subscription models and API keys through a local multi-protocol gateway.</sub>
 
-> **个人 fork 说明**：本仓库是 [`sonemeng/Qwitch`](https://github.com/sonemeng/Qwitch)（基于上游 [LuckyOneTwoThree/Qwitch](https://github.com/LuckyOneTwoThree/Qwitch)），额外包含 WorkBuddy 切号后 401 掉登录修复（见 [`docs/WORKBUDDY_SWITCH_401_FIX.md`](docs/WORKBUDDY_SWITCH_401_FIX.md)）。自更新检查已改为指向本 fork 的 Releases，不会拉取上游版本覆盖本地改动。
+> **个人 fork 说明**：本仓库名为 [`sonemeng/Qwitch`](https://github.com/sonemeng/Qwitch)，应用品牌已改为 **AI Nexus**；基于上游 [LuckyOneTwoThree/Qwitch](https://github.com/LuckyOneTwoThree/Qwitch) 二次开发，额外包含 WorkBuddy 切号后 401 掉登录修复（见 [`docs/WORKBUDDY_SWITCH_401_FIX.md`](docs/WORKBUDDY_SWITCH_401_FIX.md)）。自更新检查已指向本 fork Releases，不会拉取上游版本覆盖本地改动。
 
-[![Release](https://img.shields.io/github/v/release/LuckyOneTwoThree/Qwitch?label=release&color=111111)](https://github.com/LuckyOneTwoThree/Qwitch/releases/latest)
-[![CI](https://github.com/LuckyOneTwoThree/Qwitch/actions/workflows/ci.yml/badge.svg)](https://github.com/LuckyOneTwoThree/Qwitch/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/LuckyOneTwoThree/Qwitch?label=release&color=111111)](https://github.com/sonemeng/Qwitch/releases/latest)
+[![CI](https://github.com/sonemeng/Qwitch/actions/workflows/ci.yml/badge.svg)](https://github.com/sonemeng/Qwitch/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-111111)](LICENSE)
 ![macOS](https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-0078D4?logo=windows&logoColor=white)
 
-**[⬇ 下载安装包](https://github.com/LuckyOneTwoThree/Qwitch/releases/latest)**
+**[⬇ 下载安装包](https://github.com/sonemeng/Qwitch/releases/latest)**
 
 **简体中文** · [English](README.en.md)
 
@@ -36,7 +36,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/dashboard-dark.png?v=3">
-  <img src="docs/assets/screenshots/dashboard-light.png?v=3" width="900" alt="Qwitch 主窗口：账号额度、签到状态与桌面登录切换">
+  <img src="docs/assets/screenshots/dashboard-light.png?v=3" width="900" alt="AI Nexus 主窗口：账号额度、签到状态与桌面登录切换">
 </picture>
 
 <p align="center"><sub>主窗口 · 账号额度与签到总览（跟随系统明暗主题）</sub></p>
@@ -44,12 +44,12 @@
 
 ## 它怎么工作
 
-Qwitch 把多工具账号资产、本地多协议网关与 Agent 配置接入收进一个桌面应用，所有请求仅在 `127.0.0.1` 本机回环流转。
+AI Nexus 把多工具账号资产、本地多协议网关与 Agent 配置接入收进一个桌面应用，所有请求仅在 `127.0.0.1` 本机回环流转。
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/diagrams/architecture-dark.svg">
-    <img src="docs/assets/diagrams/architecture-light.svg" width="900" alt="Qwitch 整体架构：Agent 客户端经本地三协议网关与号池调度接入订阅账号、API 资产与双端插件">
+    <img src="docs/assets/diagrams/architecture-light.svg" width="900" alt="AI Nexus 整体架构：Agent 客户端经本地三协议网关与号池调度接入订阅账号、API 资产与双端插件">
   </picture>
   <br><sub>整体架构 · Agent 客户端经本地三协议网关与号池调度接入订阅账号、API 资产与双端插件</sub>
 </p>
@@ -60,11 +60,11 @@ Qwitch 把多工具账号资产、本地多协议网关与 Agent 配置接入收
 - **Agent 接入**：直接写入内置桌面/CLI 客户端（Claude Code CLI、Codex、OpenCode、Claude Desktop、DeepSeek Harness、MiMo Code、MiniMax Code、ZCode、Hermes Agent）的配置，并支持声明式入口插件（如 Zed、Qoder），改前加密备份、落盘自检、可一键还原。
 - **插件架构 V2**：内置订阅工具与内置 Agent 接入统一走插件清单与同一兼容引擎，可在插件中心按需添加、停用、移除与排序；支持导入目录 / `.zip` / 声明式 `.json` 外部插件，默认不加载。
 
-适合同时使用多个 AI 工具、多个账号或多个桌面/CLI Agent 的人；如果只用一个账号、一个官方客户端，帮助不大。Qwitch 不做云端同步、团队共享、远程网关或批量注册，也不绕过平台计费与限制。
+适合同时使用多个 AI 工具、多个账号或多个桌面/CLI Agent 的人；如果只用一个账号、一个官方客户端，帮助不大。AI Nexus 不做云端同步、团队共享、远程网关或批量注册，也不绕过平台计费与限制。
 
 ## 快速开始
 
-1. **安装**：从 [Releases](https://github.com/LuckyOneTwoThree/Qwitch/releases/latest) 下载对应平台安装包（macOS Apple Silicon 11+ / Intel 10.15+，Windows x64 10+）。
+1. **安装**：从 [Releases](https://github.com/sonemeng/Qwitch/releases/latest) 下载对应平台安装包（macOS Apple Silicon 11+ / Intel 10.15+，Windows x64 10+）。
 2. **首次引导**：首次启动进入三步全屏引导向导（国际 / 国内 / 自动探测 / 全部预设 → 订阅工具 → 接入 Agent），右侧实时预览本机 `127.0.0.1:8187` 路由拓扑；换机用户可在第一步直接导入加密备份恢复，后续也可在「设置与环境 → 插件中心」随时重开。
 3. **导入账号**：「账号资产 → 导入账号」选择工具，按提示完成 OAuth / 网页登录、读取本机客户端，或粘贴 Token。
 4. **查看额度与签到**：账号卡片显示 5h/7d 滑动窗口、月度配额、套餐周期或今日签到；点「领取」或顶部按钮批量操作。
@@ -274,15 +274,15 @@ Qwitch 把多工具账号资产、本地多协议网关与 Agent 配置接入收
 
 ### 接入的 Agent
 
-Qwitch 为内置桌面 / CLI 客户端直接写入配置，同时在 [`qwitch-plugins/`](qwitch-plugins/) 提供声明式入口插件（如 Zed、Qoder），并提供主流 IDE / 终端的通用端点一键复制模板。
+AI Nexus 为内置桌面 / CLI 客户端直接写入配置，同时在 [`qwitch-plugins/`](qwitch-plugins/) 提供声明式入口插件（如 Zed、Qoder），并提供主流 IDE / 终端的通用端点一键复制模板。
 
-| Agent | 接口 | Qwitch 会做什么 |
+| Agent | 接口 | AI Nexus 会做什么 |
 | --- | --- | --- |
 | **Claude Code CLI** | Anthropic Messages | 写入 `~/.claude/settings.json`（或 `$CLAUDE_CONFIG_DIR/settings.json`）的 `env`（不含 `/v1` 的 `ANTHROPIC_BASE_URL`、`ANTHROPIC_AUTH_TOKEN`、`ANTHROPIC_MODEL`），保留原有权限与环境变量，新开 CLI 即生效。 |
 | **Codex（CLI & 桌面版）** | OpenAI Responses | 写入 `~/.codex/config.toml` 的独立 `qwitch` provider 与 `~/.codex/qwitch_models.json`（含 `stream_idle_timeout_ms = 600000`）；没有匹配模型时仍走 Codex 自己的登录。 |
 | **OpenCode** | OpenAI Chat | 写入 `opencode.jsonc` / `opencode.json` 的 provider，兼容 v1（`provider`）和 v2（`providers`）两种结构。 |
 | **Claude 桌面版** | Anthropic Messages | 写入网关配置；非 Anthropic 模型会换成 `mythos-qwitch-*` 名称通过白名单；macOS 使用独立副本（`Claude-3p/`），不影响原客户端。 |
-| **DeepSeek Harness (DSH)** | OpenAI Chat | 修改 profile 里的 `llm-pi-ai` 段和凭据文件，只动 Qwitch 自己写入的部分。 |
+| **DeepSeek Harness (DSH)** | OpenAI Chat | 修改 profile 里的 `llm-pi-ai` 段和凭据文件，只动 AI Nexus 自己写入的部分。 |
 | **MiMo Code** | OpenAI Chat | 写入 `~/.config/mimocode/mimocode.jsonc`，重启后生效。 |
 | **MiniMax Code（mcode CLI）** | OpenAI Chat | 写入 `~/.minimax/config.yaml`（或 `$MINIMAX_HOME/config.yaml`）中受管的 `custom_provider.qwitch` 段与 `defaultModel`，保留原有 provider 与 YAML 锚点，重启后生效。 |
 | **ZCode** | Anthropic Messages | 写入 `~/.zcode/v2/config.json` 与 `provider_config.json`，重启后生效。 |
@@ -292,7 +292,7 @@ Qwitch 为内置桌面 / CLI 客户端直接写入配置，同时在 [`qwitch-pl
 
 所有写入都会先加密备份并显示配置差异；原文件解析失败即中止，不会用空配置覆盖。写入后会按目标客户端的真实约束做落盘自检（枚举取值、关键字段、provider 段代际），不通过就回滚并报出具体字段，避免静默写坏配置。
 
-需要接入其它 OpenAI / Anthropic 兼容客户端（如 IDE、CLI 工具）时，可以编写声明式「入口插件」扩展，不用改 Qwitch 本体，见[插件扩展](#插件扩展v2-架构)。
+需要接入其它 OpenAI / Anthropic 兼容客户端（如 IDE、CLI 工具）时，可以编写声明式「入口插件」扩展，不用改 AI Nexus 本体，见[插件扩展](#插件扩展v2-架构)。
 
 <details>
 <summary>各 Agent 的配置文件位置</summary>
@@ -313,12 +313,12 @@ Qwitch 为内置桌面 / CLI 客户端直接写入配置，同时在 [`qwitch-pl
 
 ## 安全与隐私
 
-Qwitch 没有云端账号，也不收集使用统计。账号、凭据、会话快照、号池配置、用量统计和操作日志都保存在本机。
+AI Nexus 没有云端账号，也不收集使用统计。账号、凭据、会话快照、号池配置、用量统计和操作日志都保存在本机。
 
 **离开本机的内容**
 
 - 查额度、签到、切号或经网关请求模型时，会访问对应工具的服务器，使用该账号的登录凭据；后台凭据保活也会定期访问鉴权 / 续期端点（启动 45 秒后开始，每 20 分钟一次，无界面开关；迁移冻结模式期间暂停）。
-- Agent 的模型请求经本机网关转发上游；Qwitch 只记录模型、账号、耗时与 token 用量，不保存提示词或回复。
+- Agent 的模型请求经本机网关转发上游；AI Nexus 只记录模型、账号、耗时与 token 用量，不保存提示词或回复。
 - 启动后主窗口与托盘各静默查询一次 GitHub Releases，不包含账号或使用数据。
 
 **保存在本机的内容**
@@ -345,21 +345,21 @@ Qwitch 没有云端账号，也不收集使用统计。账号、凭据、会话�
 
 从旧版 Quiver 升级时，数据目录和钥匙串密钥会自动迁移。
 
-数据库带 schema 版本号（`PRAGMA user_version`）。升级到新 schema 前会自动在同目录生成一份 `qwitch.db.bak-v<旧版本>-<时间戳>.db` 快照，只保留最近几份；迁移出问题时可用它回退。若数据库由**更高版本**的 Qwitch 创建，旧版本会拒绝启动并保留全部文件，升级应用即可。
+数据库带 schema 版本号（`PRAGMA user_version`）。升级到新 schema 前会自动在同目录生成一份 `qwitch.db.bak-v<旧版本>-<时间戳>.db` 快照，只保留最近几份；迁移出问题时可用它回退。若数据库由**更高版本**的 AI Nexus 创建，旧版本会拒绝启动并保留全部文件，升级应用即可。
 
 ## 常见问题
 
 <details>
 <summary><b>macOS 提示「已损坏」或「无法验证开发者」</b></summary>
 
-先把 `Qwitch.app` 拖进 `/Applications`，不要在下载目录或挂载的 DMG 里直接运行。
+先把 `AI Nexus.app` 拖进 `/Applications`，不要在下载目录或挂载的 DMG 里直接运行。
 
 如果提示「无法验证开发者」：打开「系统设置 → 隐私与安全性」，在「安全性」区域点「仍要打开」，再双击应用确认。
 
 如果提示「已损坏」：这是下载隔离属性导致的，执行：
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/Qwitch.app
+xattr -dr com.apple.quarantine /Applications/AI Nexus.app
 ```
 
 </details>
@@ -383,7 +383,7 @@ xattr -dr com.apple.quarantine /Applications/Qwitch.app
 <details>
 <summary><b>修改网关端口后，已经打开的 Agent 怎么生效</b></summary>
 
-修改端口时，Qwitch 会检测端口占用、重启网关，并重新写入所有已挂载 Agent 的配置。Claude、Codex、MiMo Code、ZCode、Hermes Agent 这类启动时读取配置的客户端，可以在「设置与环境 → 客户端环境」里确认一键批量重启，也可以回到「Agent 接入与调度」单独重启某个客户端；Claude Code CLI 在下次启动命令时自动生效。
+修改端口时，AI Nexus 会检测端口占用、重启网关，并重新写入所有已挂载 Agent 的配置。Claude、Codex、MiMo Code、ZCode、Hermes Agent 这类启动时读取配置的客户端，可以在「设置与环境 → 客户端环境」里确认一键批量重启，也可以回到「Agent 接入与调度」单独重启某个客户端；Claude Code CLI 在下次启动命令时自动生效。
 
 </details>
 
@@ -432,7 +432,7 @@ CI 在 macOS / Windows 双平台跑 `npm audit`、ESLint、`audit:i18n` / `audit
 | 工程质量 | cargo fmt / clippy `-D warnings` / test、cargo audit、tsc、ESLint、Vitest、wiremock、npm audit、`audit:i18n` / `audit:ui` |
 
 ```
-Qwitch/
+AI Nexus/
 ├─ src/                      # 前端
 │  ├─ pages/                 # Dashboard 主窗口 / TrayPopover 托盘
 │  │  └─ dashboard/          # ApiAssetsView / AgentBindingsView / RoutingTraceView / LogsView / SettingsView
@@ -510,7 +510,7 @@ Qwitch/
 
 欢迎 Issue 和 PR。提交前请确保 `npm run verify`、`cargo test` 和 `cargo clippy --all-targets -- -D warnings` 通过。提交信息使用 `feat:`、`fix:`、`docs:` 等前缀，并在 PR 里说明改动和验证方式。
 
-遇到问题、发现某个工具或 Agent 不工作，或者想讨论新功能，请到 [Issues](https://github.com/LuckyOneTwoThree/Qwitch/issues) 反馈。
+遇到问题、发现某个工具或 Agent 不工作，或者想讨论新功能，请到 [Issues](https://github.com/sonemeng/Qwitch/issues) 反馈。
 
 ## 致谢
 
@@ -518,8 +518,8 @@ Qwitch/
 
 ## 许可证与免责声明
 
-[MIT](LICENSE) © Qwitch Contributors
+[MIT](LICENSE) © AI Nexus Contributors
 
-Qwitch 只用于管理你本人合法持有的账号。不要用它批量注册、倒卖账号、绕过计费或规避平台限制。使用本工具产生的账号异常或合规风险由你自行承担。
+AI Nexus 只用于管理你本人合法持有的账号。不要用它批量注册、倒卖账号、绕过计费或规避平台限制。使用本工具产生的账号异常或合规风险由你自行承担。
 
-Qwitch 与 Trae、WorkBuddy、Qoder、MiniMax、LobsterAI、豆包、华为云、GitHub、OpenAI、Anthropic、Codex、Claude 等产品的所属公司没有关联。
+AI Nexus 与 Trae、WorkBuddy、Qoder、MiniMax、LobsterAI、豆包、华为云、GitHub、OpenAI、Anthropic、Codex、Claude 等产品的所属公司没有关联。

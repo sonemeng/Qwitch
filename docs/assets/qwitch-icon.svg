@@ -1,42 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <defs>
-    <!-- 冷瓷白底座微渐变 -->
-    <linearGradient id="qwBg" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#EDF1F5"/>
+    <linearGradient id="anBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF9F5"/>
+      <stop offset="100%" stop-color="#F0EBE2"/>
     </linearGradient>
-
-    <!-- 底座金属细边框 -->
-    <linearGradient id="qwRim" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#0F172A" stop-opacity="0.07"/>
-      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.14"/>
-    </linearGradient>
-
-    <!-- 左上深炭黑主弧 -->
-    <linearGradient id="qwInk" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1E242E"/>
-      <stop offset="100%" stop-color="#0F1319"/>
-    </linearGradient>
-
-    <!-- 右下翡翠绿错位切换瓣 -->
-    <linearGradient id="qwEmerald" x1="15%" y1="10%" x2="85%" y2="90%">
-      <stop offset="0%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#059669"/>
-    </linearGradient>
-
-    <!-- macOS HIG 底座柔和投影 -->
-    <filter id="qwBaseShadow" x="-12%" y="-10%" width="124%" height="128%">
-      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#0F172A" flood-opacity="0.14"/>
-    </filter>
   </defs>
-
-  <!-- macOS HIG 标准安全区圆角底座 (864x864 @ 1024x1024) -->
-  <g filter="url(#qwBaseShadow)">
-    <rect x="80" y="80" width="864" height="864" rx="194" ry="194" fill="url(#qwBg)"/>
-  </g>
-  <rect x="83" y="83" width="858" height="858" rx="191" ry="191" fill="none" stroke="url(#qwRim)" stroke-width="6"/>
-
-  <!-- 双瓣错位互锁图腾 (Mirror-Shift Q) -->
-  <path fill="url(#qwInk)" d="M 650.36 299.64 A 248.00 248.00 0 0 0 299.64 650.36 L 378.83 571.17 A 136.00 136.00 0 0 1 571.17 378.83 Z"/>
-  <path fill="url(#qwEmerald)" d="M 704.36 353.64 A 248.00 248.00 0 0 1 777.00 529.00 L 777.00 747.00 Q 777.00 777.00 747.00 777.00 L 529.00 777.00 A 248.00 248.00 0 0 1 353.64 704.36 L 432.83 625.17 A 136.00 136.00 0 0 0 625.17 432.83 Z"/>
+  <rect x="80" y="80" width="864" height="864" rx="196" ry="196" fill="url(#anBg)"/>
+  <rect x="84" y="84" width="856" height="856" rx="192" ry="192" fill="none" stroke="#1B1815" stroke-opacity="0.10" stroke-width="6"/>
+  <path d="M 362.00 255.00 L 490.00 255.00 L 666.00 742.00 L 555.42 742.00 L 522.17 650.00 L 329.83 650.00 L 296.58 742.00 L 186.00 742.00 Z M 426.00 383.90 L 492.53 568.00 L 359.47 568.00 Z" fill-rule="evenodd" fill="#1B1815"/>
+  <polygon points="560.00,255.00 668.00,255.00 844.00,742.00 736.00,742.00" fill="#D97757"/>
 </svg>

@@ -82,12 +82,12 @@ pub fn log(level: &str, target: &str, msg: &str) {
 }
 
 pub fn warn(target: &str, msg: &str) {
-    eprintln!("[Qwitch][WARN][{target}] {msg}");
+    eprintln!("[AI Nexus][WARN][{target}] {msg}");
     log("WARN", target, msg);
 }
 
 pub fn error(target: &str, msg: &str) {
-    eprintln!("[Qwitch][ERROR][{target}] {msg}");
+    eprintln!("[AI Nexus][ERROR][{target}] {msg}");
     log("ERROR", target, msg);
 }
 

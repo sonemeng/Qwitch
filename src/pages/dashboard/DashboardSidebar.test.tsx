@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { GatewayRuntimeState } from "../../types/pool";
 
 vi.mock("../../components/ToolBrandIcon", () => ({
-  QwitchLogo: () => null,
+  NexusLogo: () => null,
   ToolBrandIcon: () => null,
 }));
 
@@ -171,7 +171,7 @@ describe("DashboardSidebar", () => {
     fireEvent.click(screen.getByRole("button", { name: "切换深色或浅色主题" }));
     expect(onToggleTheme).toHaveBeenCalledTimes(1);
 
-    fireEvent.click(screen.getByRole("button", { name: "退出 Qwitch" }));
+    fireEvent.click(screen.getByRole("button", { name: "退出 AI Nexus" }));
     expect(onRequestQuit).toHaveBeenCalledTimes(1);
   });
 
